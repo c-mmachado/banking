@@ -1,0 +1,6 @@
+<div class="banking-captcha-mat-fields text-center">
+    <mat-checkbox [(ngModel)]="checkImNotRobot">I'm not a robot</mat-checkbox><br>
+    <canvas #canvas width="170px" height="50px"></canvas>
+    <input [disabled] = "!checkImNotRobot" matInput type="text" maxlength="3" [(ngModel)]="responseAsk" class="banking-captcha-inputs ml-1"/>
+    <mat-icon class="ml-2 banking-captcha-confirm-buttom" (click)="onChangeField()">check_circle_outline</mat-icon>
+</div>

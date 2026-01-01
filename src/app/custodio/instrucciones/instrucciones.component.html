@@ -1,0 +1,163 @@
+<section id="upload">
+  <div class="container" [@simpleFadeAnimation]="'in'">
+      <br>
+      <div class="row">
+        <app-breadcrum class="col-12"></app-breadcrum>
+        <div class="col-12 text-right">
+            <button mat-raised-button
+                class="btn banking-red-botton mr-sm-2"
+                title="{{'anms.instructions.selectfile' | translate}}"
+                (click)="fileInput.click()">
+              <mat-icon>search</mat-icon> {{'anms.instructions.selectfile' | translate}}
+            </button>
+            <button mat-raised-button
+              class="btn banking-red-botton mr-sm-2"
+              [disabled]="fileSelected==null"
+              title="{{'anms.instructions.uploadfile' | translate}}"
+              (click)="uploadFile()">
+              <mat-icon>open_in_browser</mat-icon> {{'anms.instructions.uploadfile' | translate}}
+            </button>
+            <button mat-raised-button
+            class="btn banking-red-botton mr-sm-2"
+            title="{{'anms.instructions.deletefile' | translate}}"
+            [disabled]="!currentFileId"
+            (click)="deleteFile()">
+            <mat-icon>delete</mat-icon> {{'anms.instructions.deletefile' | translate}}
+          </button>
+            <button mat-raised-button
+                  class="btn banking-red-botton"
+                  title="{{'anms.button.return' | translate}}"
+                  (click)="back()">
+                  <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+            </button>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-12">
+            <file-drop headertext=""
+              title="{{'anms.instructions.dropfiles' | translate}}"
+              (onFileDrop)="dropped($event)"
+              (onFileOver)="fileOver($event)"
+              (onFileLeave)="fileLeave($event)">
+                <span *ngIf="fileSelected"><strong>{{ fileSelected ? fileSelected.name : null}}</strong></span>
+                <span *ngIf="!fileSelected">{{'anms.instructions.dropfiles' | translate}}</span>
+            </file-drop>
+            <input type="file" accept=".xls,.xlsx" style="display: none" (change)="onFileChanged($event)" #fileInput>
+          </div>
+    </div>
+
+    <div *ngIf="msgText" class="row">
+      <p class="text-center my-3">{{ msgText }}</p>
+    </div>
+
+    <div class="row my-4">
+        <div class="col-12 mr-sm-2 text-right">
+          <mat-form-field class="w-25">
+            <mat-label>{{'anms.instructions.filter' | translate }}</mat-label>
+            <input matInput (keyup)="applyFilter($event.target.value)" placeholder="{{'anms.instructions.filter' | translate }}" >
+            <mat-icon matSuffix title="{{'anms.instructions.filter' | translate }}">youtube_searched_for</mat-icon>
+          </mat-form-field>
+        </div>
+
+        <div class="col-12">
+        <table mat-table
+          [dataSource]="instruccionesSource"
+          multiTemplateDataRows
+          matSort
+          matSortDisableClear
+          matSortActive="date"
+          matSortDirection="desc"
+          class="w-100">
+
+          <ng-container matColumnDef="filename">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header><strong>{{'anms.instructions.filename' | translate}}</strong></th>
+            <td mat-cell style="text-transform: uppercase;" *matCellDef="let element"> <strong>{{element.idfile}}</strong> </td>
+          </ng-container>
+
+          <ng-container matColumnDef="date">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header matSortActive><strong>{{'anms.instructions.date' | translate}}</strong></th>
+            <td mat-cell *matCellDef="let element" class="text-left"> {{element.date }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="cards">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header><strong>{{'anms.instructions.ncards' | translate}}</strong></th>
+            <td mat-cell *matCellDef="let element" class="text-center"> {{element.cards | number:'0.0-0':session.languageSelected }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="shares">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header><strong>{{'anms.instructions.shares' | translate}}</strong></th>
+            <td mat-cell *matCellDef="let element" class="text-center"> {{element.shares | number:'0.0-0':session.languageSelected }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="errors">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header><strong>{{'anms.instructions.errors' | translate}}</strong></th>
+            <td mat-cell *matCellDef="let element" class="text-center"> {{element.errors | number:'0.0-0':session.languageSelected }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="comments">
+            <th mat-header-cell class="table-header" *matHeaderCellDef><strong>{{'anms.instructions.comments' | translate}}</strong></th>
+            <td mat-cell *matCellDef="let element">
+              <span *ngIf="element.comments.length == 0">{{'anms.instructions.nocomments' | translate}}</span>
+              <span *ngIf="element.comments.length != 0" style="cursor: pointer;">
+                  <mat-icon class="align-middle">keyboard_arrow_down</mat-icon> {{'anms.instructions.seeerrors' | translate}}
+                </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="download">
+            <th mat-header-cell class="table-header" *matHeaderCellDef><strong>{{'anms.instructions.download' | translate}}</strong></th>
+            <td mat-cell *matCellDef="let element" class="text-center">
+              <button
+                mat-icon-button
+                class="btn banking-botton text-black"
+                title="{{'anms.instructions.download' | translate}}"
+                (click)="downloadInstrucciones(element)" >
+                <mat-icon>get_app</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="deleted">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header></th>
+            <td mat-cell *matCellDef="let element" class="text-center">
+                <mat-icon *ngIf="!element.deleted" title="{{'anms.instructions.active' | translate}}" class="text-success">done</mat-icon>
+                <mat-icon *ngIf="element.deleted" title="{{'anms.instructions.deleted' | translate}}" class="text-danger">clear</mat-icon>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="expandedDetail">
+              <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
+                <div class="example-element-detail"
+                    [@detailExpand]="element == expandedElement ? 'expanded' : 'collapsed'">
+                  <ul *ngIf="element.comments.length != 0">
+                      <li *ngFor="let err of element.comments">
+                          {{'anms.instructions.linea' | translate}} {{err.line}} - {{err.text}}
+                      </li>
+                  </ul>
+                </div>
+              </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let element; columns: displayedColumns;"
+              class="example-element-row"
+              [class.example-expanded-row]="expandedElement === element"
+              (click)="expandedElement = expandedElement === element ? null : element">
+          </tr>
+          <tr mat-row *matRowDef="let row; columns: ['expandedDetail']" class="example-detail-row"></tr>
+
+        </table>
+      </div>
+        <div class="col-12 text-right">
+          <mat-paginator
+            [length]="resultsLength"
+            [pageSizeOptions]="[5, 10, 30, 100]"
+            showFirstLastButtons>
+          </mat-paginator>
+        </div>
+
+    </div>
+
+</div>
+</section>

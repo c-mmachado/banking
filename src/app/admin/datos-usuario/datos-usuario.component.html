@@ -1,0 +1,81 @@
+<form [formGroup]="usuarioForm">
+    <div class="row">
+        <mat-form-field class="col-2">
+            <input matInput required placeholder="{{'Codigo del usuario' | translate}}" maxlength="8" formControlName="userid" name="userid">
+            <mat-error *ngIf="usuarioForm.get('userid').errors">{{getErrorMessage(usuarioForm,'userid') | translate}}</mat-error>
+        </mat-form-field>
+    </div>
+    <div class="row">
+        <mat-form-field class="col-2">
+            <mat-select placeholder="{{'Tipo de rol' | translate}}" formControlName="tiporol" name="tiporol">
+                <mat-option [value]="'P'">{{'Particular' | translate}}</mat-option>
+                <mat-option [value]="'G'">{{'Generico' | translate}}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="usuarioForm.get('tiporol').errors">{{getErrorMessage(usuarioForm,'tiporol') | translate}}</mat-error>
+        </mat-form-field>
+        <mat-form-field class="ml-2">
+            <mat-select placeholder="{{'Rol del usuario' | translate}}" formControlName="rol" name="rol" (selectionChange)="changeUserRolEventEmiter($event)">
+                <mat-option [value]="'CUS'">{{'Custodio' | translate}}</mat-option>
+                <mat-option [value]="'EMI'">{{'Emisor' | translate}}</mat-option>
+                <mat-option [value]="'ADMIN'">{{'Administrador' | translate}}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="usuarioForm.get('rol').errors">{{getErrorMessage(usuarioForm,'rol') | translate}}</mat-error>
+        </mat-form-field>
+        <mat-form-field class="ml-2">
+            <input matInput required placeholder="{{'Código de objecto' | translate}}" formControlName="codigoobj" name="codigoobj">
+            <mat-error *ngIf="usuarioForm.get('codigoobj').errors">{{getErrorMessage(usuarioForm,'codigoobj') | translate}}</mat-error>
+        </mat-form-field>
+    </div>
+    <div class="row">
+        <mat-form-field class="col-2">
+            <input matInput required placeholder="{{'NIF del usuario' | translate}}" formControlName="nif" name="nif">
+            <mat-error *ngIf="usuarioForm.get('nif').errors">{{getErrorMessage(usuarioForm,'nif') | translate}}</mat-error>
+        </mat-form-field>
+        <mat-form-field class="col-10 pl-2">
+            <input matInput required placeholder="{{'Nombre del usuario' | translate}}" formControlName="name" name="name">
+            <mat-error *ngIf="usuarioForm.get('name').errors">{{getErrorMessage(usuarioForm,'name') | translate}}</mat-error>
+        </mat-form-field>
+    </div>
+    <div class="row">
+        <mat-form-field class="w-50 ml-2">
+            <input matInput required placeholder="{{'Email del usuario' | translate}}" formControlName="email" name="email">
+            <mat-error *ngIf="usuarioForm.get('email').errors">{{getErrorMessage(usuarioForm,'email') | translate}}</mat-error>
+        </mat-form-field>
+    </div>
+    <div *ngIf="useridSelected=='new'" class="row">
+        <mat-form-field class="w-50 ml-2">
+            <input matInput required placeholder="{{'Email del usuario repetición' | translate}}" (paste)="$event.preventDefault()" formControlName="emailcpy" name="emailcpy">
+            <mat-error *ngIf="usuarioForm.get('emailcpy').errors">{{getErrorMessage(usuarioForm,'emailcpy') | translate}}</mat-error>
+        </mat-form-field>
+    </div>
+    <div *ngIf="useridSelected!='new'" class="row mt-3">
+        <mat-form-field class="">
+            <input matInput required placeholder="{{'Fecha de Alta' | translate}}" formControlName="fechaAlta" name="fechaAlta">
+        </mat-form-field> 
+
+        <mat-form-field class="ml-2">
+            <input matInput required placeholder="{{'Fecha de Ultimo Acesso' | translate}}" formControlName="fechaUltimoAceso" name="fechaUltimoAceso">
+        </mat-form-field>
+
+        <mat-form-field class="ml-2">
+            <input matInput required placeholder="{{'Fecha de Caducidad' | translate}}" formControlName="fechaCaducidad" name="fechaCaducidad">
+        </mat-form-field>  
+
+    </div>
+
+    <div class="row"> 
+        <mat-checkbox  class="ml-2" formControlName="isBloqueado" name="isBloqueado">
+            {{'Bloqueado' | translate }}
+            <mat-form-field *ngIf="useridSelected!='new'" class="ml-2">
+                <input matInput required placeholder="{{'Fecha de Bloqueo' | translate}}" formControlName="fechaBloqueio" name="fechaBloqueio">
+            </mat-form-field>
+        </mat-checkbox>
+        
+        <mat-checkbox  class="ml-2" formControlName="isActivo" name="isActivo">
+            {{'Activo' | translate }}
+            <mat-form-field *ngIf="useridSelected!='new'" class="ml-2">
+                <input matInput required placeholder="{{'Fecha de Baja' | translate}}" formControlName="fechaBaja" name="fechaBaja">
+            </mat-form-field> 
+        </mat-checkbox> 
+    </div>
+</form>

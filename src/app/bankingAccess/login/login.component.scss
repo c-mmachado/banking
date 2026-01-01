@@ -1,0 +1,57 @@
+$width-form-login : 400px;
+$padding-fields-login : 60px;
+$with-mat-fields : $width-form-login - $padding-fields-login;
+
+section#login {
+    height: 100%;
+    width: auto;
+    padding-top: 7%;
+    background: url('../../../assets/img/intro.jpg') no-repeat center top fixed;
+    background-size: cover;
+
+    .mat-card {
+        background-color: transparent;
+        max-width: $width-form-login;
+        margin:auto;
+        border: none;
+        box-shadow: none;
+        background-color:rgba(255,255,255,0.5);
+        border-radius: 5px;
+
+        .mat-card-title {
+            .mat-card-image {
+                margin: 0;
+            }
+        }
+
+        .mat-card-content {
+            .login-form {
+                min-width: 100px;
+                max-width: $width-form-login;
+                width: 100%;
+
+                .mat-form-field {
+                    -padding: 5px 30px 0px 30px;
+                    margin-bottom:10px;
+                    max-width: $with-mat-fields;
+
+                    .login-inputs {
+                        border-radius: 5px;
+                    }
+                }
+            }
+        }
+        .mat-card-actions {
+            text-align: center;
+        }
+    }
+    .login-subtitle {
+        color: red;
+    }
+
+    .login-recaptcha-padding {
+        display: inline-block;
+        margin-left:18px;
+    }
+
+}

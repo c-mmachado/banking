@@ -1,0 +1,42 @@
+<div *ngIf="meeting" class="row pb-4" >
+    <div class="col-lg-7 pb-2">
+        <mat-card class="border border-danger pb-0">
+            <mat-card-header>
+              <img mat-card-md-image mat-card-avatar
+                  title="{{ meeting.name }}"
+                  src="assets/img/meetings/{{ meeting.image }}">
+              <mat-card-title><small><strong>{{ meeting.name }}</strong></small></mat-card-title>
+              <mat-card-subtitle class="mb-0">
+                <div>
+                  <strong>{{ 'anms.meetings.firstcall' | translate }}:</strong> {{ meeting.firstcall | date:'dd/MM/yyyy' }}
+                  <mat-icon *ngIf="meeting.call === '1'"
+                            class="text-danger align-middle"
+                            title="{{ 'anms.meetings.predictably' | translate }}  {{ 'anms.meetings.firstcall' | translate }}">arrow_back</mat-icon>
+                  <br>
+                  <strong>{{ 'anms.meetings.secondcall' | translate }}:</strong> {{ meeting.secondcall | date:'dd/MM/yyyy' }}
+                  <mat-icon *ngIf="meeting.call === '2'"
+                            class="text-danger align-middle"
+                            title="{{ 'anms.meetings.predictably' | translate }}  {{ 'anms.meetings.secondcall' | translate }}">arrow_back</mat-icon>
+                </div>
+              </mat-card-subtitle>
+            </mat-card-header>
+        </mat-card>
+    </div>
+    <div class="col-lg-5" *ngIf="meeting">
+        <mat-card class="border">
+            <strong>{{'anms.breadcrum.recorddate' | translate }}:</strong> {{ meeting.recorddate | date:'dd/MM/yyyy' }}
+            <br>
+            <strong>{{'anms.breadcrum.deadline' | translate }}:</strong> {{ meeting.deadline | date:'dd/MM/yyyy' }} {{ meeting.deadhour }}
+            &#160;
+            <mat-icon *ngIf="!meeting.over && deadline > 1" class="text-success">alarm</mat-icon>
+            <mat-icon *ngIf="!meeting.over && deadline == 1" class="text-warn">alarm</mat-icon>
+            <mat-icon *ngIf="!meeting.over && deadline == 0" class="text-danger">alarm</mat-icon>
+            <mat-icon *ngIf="meeting.over" class="text-danger">update</mat-icon>
+            <span *ngIf="!meeting.over">&#32;<strong> {{ deadline }}</strong> {{ 'anms.breadcrum.todead' | translate }}</span>
+            <span *ngIf="meeting.over">&#160;<strong> {{ 'anms.breadcrum.over' | translate }}</strong></span>
+        </mat-card>
+    </div>
+    <div *ngIf="errorMsg" class="col-md-12 text-center text-danger">
+        <strong>{{ errorMsg }}</strong>
+    </div>
+</div>

@@ -1,0 +1,38 @@
+<section id="passchange" [@simpleFadeAnimation]="'in'">
+  <div class="container">
+    <mat-card class="mt-3">
+      <mat-card-title>
+          <h4 class="text-center mb-4"><strong>Perfil de usuario</strong></h4>
+      </mat-card-title>
+      <mat-card-content>
+        <strong>Nombre</strong>:  {{infoSession.name}}
+
+
+        <button mat-icon-button [matMenuTriggerFor]="menu">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #menu="matMenu">
+            <button mat-menu-item>
+              <mat-icon>dialpad</mat-icon>
+              <span>Redial</span>
+            </button>
+            <button mat-menu-item disabled>
+              <mat-icon>voicemail</mat-icon>
+              <span>Check voicemail</span>
+            </button>
+            <button mat-menu-item>
+              <mat-icon>notifications_off</mat-icon>
+              <span>Disable alerts</span>
+            </button>
+          </mat-menu>
+      </mat-card-content>
+
+
+
+
+
+
+
+    </mat-card>
+</div>
+</section>

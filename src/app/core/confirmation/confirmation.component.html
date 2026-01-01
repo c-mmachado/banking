@@ -1,0 +1,70 @@
+<section id="confirmacion" *ngIf="meeting">
+  <div class="row">
+    <div class="col-12 mx-auto text-right">
+        <button mat-raised-button
+            *ngIf="user.aplica!=='GES'"
+            class="btn banking-red-botton mr-sm-2"
+            title="{{ 'anms.confirmation.attach' | translate }}"
+            [disabled] = "meeting.confirmed || meeting.over"
+            (click)="fileInput.click()">
+            <mat-icon>open_in_browser</mat-icon>
+            {{ 'anms.confirmation.attach' | translate }}
+        </button>
+
+        <button mat-raised-button
+            class="btn banking-red-botton mr-sm-2"
+            title="{{ 'anms.confirmation.confirm' | translate }}"
+            [disabled]="(user.aplica!=='GES' && !fileSelected) || codeForm.invalid || meeting.confirmed || meeting.over"
+            (click)="confirm()">
+            <mat-icon>check_circle_outline</mat-icon>
+            {{ 'anms.confirmation.confirm' | translate }}
+        </button>
+
+        <button mat-raised-button
+          class="btn banking-red-botton"
+          title="{{'anms.button.return' | translate}}"
+          (click)="back()">
+          <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+        </button>
+      </div>
+  </div>
+
+  <div class="row my-3">
+    {{user.aplica}}
+    <div
+        *ngIf="user.aplica!=='GES'"
+        [hidden] = "user.aplica==='GES'"
+        class="col-md-12 text-center">
+        <file-drop *ngIf="!meeting.confirmed && !meeting.over"
+        (onFileDrop)="dropped($event)"
+        (onFileOver)="fileOver($event)"
+        (onFileLeave)="fileLeave($event)">
+          <span *ngIf="fileSelected"><strong>{{ fileSelected ? fileSelected.name : null}}</strong></span>
+          <span *ngIf="!fileSelected">{{'anms.confirmation.dropfiles' | translate}}</span>
+        </file-drop>
+        <input type="file" accept=".pdf" style="display: none" (change)="file($event.target.files[0]);" #fileInput>
+
+    </div>
+  </div>
+  <div class="row alert alert-dark rounded" *ngIf="!meeting.confirmed && !meeting.over">
+    <div
+        *ngIf="user.aplica!=='GES'"
+        class="col-md-12 text-center">
+        {{ 'anms.confirmation.explain' | translate }}
+    </div>
+    <div
+        *ngIf="user.aplica==='GES'"
+        class="col-md-12 text-center">
+        {{ 'anms.confirmation.explain.gest' | translate }}
+    </div>
+
+    <div class="col-12 text-center mt-3">
+      <form [formGroup]="codeForm">
+        <mat-form-field class="col-4 mb-0 bg-light">
+          <input class="text-center" matInput formControlName="cdtoken" name="cdtoken" minlength="10" maxlength="10" placeholder="{{ 'anms.confirmation.token' | translate}}">
+          <mat-error *ngIf="codeForm.get('cdtoken').errors">{{getErrorMessage(codeForm,'cdtoken') | translate}}</mat-error>
+        </mat-form-field>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,66 @@
+<div mat-dialog style="max-width: 500px;">
+  <div mat-dialog-title >
+      <div [ngSwitch]="data.type" class="mt-0 text-center">
+          <div *ngSwitchCase="'publish'"><mat-icon class="text-warning title-icon-size" title="{{ 'anms.dialog.warn' | translate }}">warning</mat-icon></div>
+          <div *ngSwitchCase="'ask'"><mat-icon class="text-warning title-icon-size" title="{{ 'anms.dialog.warn' | translate }}">warning</mat-icon></div>
+          <div *ngSwitchCase="'error'"><mat-icon class="text-danger title-icon-size" title="{{ 'anms.dialog.error' | translate }}">report</mat-icon></div>
+          <div *ngSwitchCase="'info'"><mat-icon class="text-success title-icon-size" title="{{ 'anms.dialog.info' | translate }}">info</mat-icon></div>
+          <div *ngSwitchCase="'warn'"><mat-icon class="text-warning title-icon-size" title="{{ 'anms.dialog.warn' | translate }}">warning</mat-icon></div>
+          <div *ngSwitchDefault><mat-icon class="text-success title-icon-size">info</mat-icon></div>
+      </div>
+      <mat-divider class="mb-1"></mat-divider>
+  </div>
+
+  <div mat-dialog-content>
+      <div [ngSwitch]="data.type">
+          <div *ngSwitchCase="'publish'">
+              <p style="white-space: pre-line;">{{ data.text }}</p>
+              <div class="col-12 border b-3">
+                  <mat-form-field class="w-100">
+                     <input matInput
+                          placeholder="{{'amns.emisor.borrador.published.subject' | translate}}"
+                          [(ngModel)]="data.subject">
+                    </mat-form-field><br>
+                    <mat-form-field class="w-100">
+                      <input matInput
+                          placeholder="{{'amns.emisor.borrador.published.content' | translate}}"
+                          [(ngModel)]="data.content">
+                    </mat-form-field>
+              </div>
+
+          </div>
+
+          <div *ngSwitchDefault>
+              <p style="white-space: pre-line;">{{ data.text }}</p>
+          </div>
+      </div>
+      <mat-divider class="mt-4"></mat-divider>
+  </div>
+
+  <div mat-dialog-actions class="mt-2 mb-1">
+    <div class="row mx-auto">
+      <div [ngSwitch]="data.type">
+          <div *ngSwitchCase="'publish'">
+              <button mat-raised-button
+                title="{{ 'anms.dialog.no' | translate }}"
+                (click)="onNoClick()" cdkFocusInitial
+                class="btn banking-gris-botton mx-2"><mat-icon>clear</mat-icon> {{'anms.dialog.no' | translate }}</button>
+              <button mat-raised-button
+                title="{{ 'anms.dialog.yesmail' | translate }}"
+                [mat-dialog-close]="data" cdkFocusInitial
+                class="btn banking-red-botton  mx-2"><mat-icon>mail</mat-icon> {{'anms.dialog.yesmail' | translate }}</button>
+          </div>
+          <div *ngSwitchCase="'ask'">
+            <button mat-raised-button
+                title="{{ 'anms.dialog.no' | translate }}"
+                (click)="onNoClick()" cdkFocusInitial
+                class="btn banking-gris-botton mx-2"><mat-icon>clear</mat-icon> {{ 'anms.dialog.no' | translate }}</button>
+          </div>
+      </div>
+      <button mat-raised-button
+        title="{{ 'anms.dialog.yes' | translate }}"
+        [mat-dialog-close]="'OK'" cdkFocusInitial
+        class="btn banking-red-botton mx-auto"><mat-icon>check</mat-icon> {{ 'anms.dialog.yes' | translate }}</button>
+    </div>
+  </div>
+</div>

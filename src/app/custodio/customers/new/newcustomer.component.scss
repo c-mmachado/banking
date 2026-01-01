@@ -1,0 +1,19 @@
+@import '../customers.component';
+
+#newCustomer {
+    .mat-card {
+        border-color: #ff0000;
+        border-style: solid;
+        border-width: 2px;
+
+        .mat-form-field {
+            .mat-select {
+                font-weight: bold;
+                color: red;
+            }
+        }
+        button {
+            border-radius: 22px;
+        }
+    }
+}

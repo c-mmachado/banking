@@ -1,0 +1,129 @@
+<section id="menu-admin">
+    <div class="container" [@simpleFadeAnimation]="'in'">
+        <div class="row mt-4">
+            <div class="col-sm-6 col-md-4 col-lg-3 mt-3 sameHeight">
+                <mat-card class="border p-0 h-100">
+                    <mat-card-header class="px-3 pt-3 mb-0">
+                        <mat-icon mat-card-avatar class="align-middle">list_alt</mat-icon>
+                        <mat-card-title class="pb-0">{{ 'Acceso como CUSTODIO' | translate}}</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content class="px-3 mb-0">
+                        <mat-divider ></mat-divider><br>
+                        <div class="mt-2">{{ 'Seleccione esta opción para acceder a la aplicación como un custodio.' | translate}}</div>
+                    </mat-card-content>
+                    <mat-card-actions class="p-3 pt-0 text-right align-items-end">
+                        <button mat-raised-button
+                        class="btn banking-red-botton"
+                        (click)="custodios()">
+                        <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                        </button>
+                    </mat-card-actions>
+                </mat-card>
+            </div>
+
+            <div class="col-sm-6 col-md-4 col-lg-3 mt-3 sameHeight">
+                <mat-card class="border p-0 h-100">
+                    <mat-card-header class="px-3 pt-3 mb-0">
+                        <mat-icon mat-card-avatar class="align-middle">insert_chart</mat-icon>
+                        <mat-card-title class="pb-0">{{ 'Acceso como GESTORA' | translate}}</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content class="px-3 mb-0">
+                        <mat-divider ></mat-divider><br>
+                        <div class="mt-2">{{ 'Seleccione esta opción para acceder a la aplicacion como una gestora.' | translate}}</div>
+                    </mat-card-content>
+                    <mat-card-actions class="p-3 pt-0 text-right">
+                        <button mat-raised-button
+                        class="btn banking-red-botton"
+                        (click)="gestora()">
+                        <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                        </button>
+                    </mat-card-actions>
+                </mat-card>
+            </div>
+
+            <div class="col-sm-6 col-md-4 col-lg-3 mt-3 sameHeight">
+              <mat-card class="border p-0 h-100">
+                  <mat-card-header class="px-3 pt-3 mb-0">
+                      <mat-icon mat-card-avatar class="align-middle">insert_chart</mat-icon>
+                      <mat-card-title class="pb-0">{{ 'Acceso como EMISOR' | translate}}</mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content class="px-3 mb-0">
+                      <mat-divider ></mat-divider><br>
+                      <div class="mt-2">{{ 'Seleccione esta opción para acceder a la aplicacion como un emisor.' | translate}}</div>
+                  </mat-card-content>
+                  <mat-card-actions class="p-3 pt-0 text-right">
+                      <button mat-raised-button
+                      class="btn banking-red-botton"
+                      (click)="emisor()">
+                      <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                      </button>
+                  </mat-card-actions>
+              </mat-card>
+          </div>
+
+            <div class="col-sm-6 col-md-4 col-lg-3 mt-3 sameHeight">
+              <mat-card class="border p-0 h-100">
+                  <mat-card-header class="px-3 pt-3 mb-0">
+                    <mat-icon mat-card-avatar class="align-middle">group</mat-icon>
+                    <mat-card-title class="pb-0">{{ 'Alta/modificacion de usuarios' | translate}}</mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content class="px-3 mb-0">
+                      <mat-divider ></mat-divider><br>
+                      <div class="mt-2">{{ 'Seleccione esta opción para dar de alta o modificar la información de los usuarios.' | translate}}</div>
+                  </mat-card-content>
+                  <mat-card-actions class="p-3 pt-0 text-right">
+                      <button mat-raised-button
+                      class="btn banking-red-botton"
+                      disabled
+                      (click)="usuarios()">
+                      <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                      </button>
+                  </mat-card-actions>
+              </mat-card>
+          </div>
+
+            <div class="col-sm-6 col-md-4 col-lg-3 mt-3 sameHeight">
+                <mat-card class="col-12 border p-0 h-100">
+                    <mat-card-header class="px-3 pt-3 mb-0">
+                        <mat-icon mat-card-avatar class="align-middle">grain</mat-icon>
+                        <mat-card-title class="pb-0">{{ 'Información trazabilidad' | translate}}</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content class="px-3 mb-0">
+                        <mat-divider ></mat-divider><br>
+                        <div class="mt-2">{{ 'Seleccione esta opción para acceder a datos de trazabilidad' | translate}}</div>
+                    </mat-card-content>
+                    <mat-card-actions class="p-3 pt-0 text-right">
+                        <button mat-raised-button
+                        disabled
+                        class="btn banking-red-botton"
+                        (click)="trazabilidad()">
+                        <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                        </button>
+                    </mat-card-actions>
+                </mat-card>
+            </div>
+
+            <div class="col-sm-6 col-md-4 col-lg-3 mt-3 sameHeight">
+                <mat-card class="border p-0 h-100">
+                    <mat-card-header class="px-3 pt-3 mb-0">
+                        <mat-icon mat-card-avatar class="align-middle">contact_mail</mat-icon>
+                        <mat-card-title class="pb-0">{{ 'Configuración de envíos' | translate}}</mat-card-title>
+                    </mat-card-header>
+                    <mat-card-content class="px-3">
+                        <mat-divider ></mat-divider><br>
+                        <div class="mt-2">{{ 'Seleccione esta opción para acceder a datos de mailing' | translate}}</div>
+                    </mat-card-content>
+                    <mat-card-actions class="p-3 pt-0 text-right">
+                        <button mat-raised-button
+                        disabled
+                        class="btn banking-red-botton"
+                        (click)="mailing()">
+                        <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                        </button>
+                    </mat-card-actions>
+                </mat-card>
+            </div>
+
+        </div>
+    </div>
+</section>

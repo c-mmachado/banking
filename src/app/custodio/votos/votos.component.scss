@@ -1,0 +1,24 @@
+.votos-botton {
+    background: #da3833;
+    border-radius: 22px !important;
+    color: white;
+    margin-left:5px !important;
+    margin-right:5px !important;
+    margin-top: 5px !important;
+}
+
+.mat-form-field {
+    //xmargin-left: 2px;
+    //xmargin-right: 2px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+input[type=number] {
+    -moz-appearance:textfield; /* Firefox */
+}

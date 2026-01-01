@@ -1,0 +1,49 @@
+<section id="passchange" [@simpleFadeAnimation]="'in'">
+  <div class="container">
+    <mat-card class="mt-3">
+      <mat-card-content class="m-2">
+          <h4 class="text-center mb-4"><strong>{{'anms.passchange.title' | translate }}</strong></h4>
+          <h5 class="text-justify">
+              <span *ngIf="session.get().passchange">{{'anms.passchange.text' | translate }}</span> {{'anms.passchange.warning' | translate }}</h5>
+          <div class="offset-md-3 col-md-6 text-center mt-3">
+            <form [formGroup]="passchangeForm" >
+                <mat-form-field>
+                    <mat-label>{{'anms.passchange.currentpass' | translate }}</mat-label>
+                    <input matInput type="password" maxlength="20" placeholder="{{'anms.passchange.currentpass' | translate }}" formControlName="currentpass">
+                    <mat-error *ngIf="passchangeForm.get('currentpass').errors">{{getErrorMessage(passchangeForm,'currentpass') | translate:passchangeForm.get('currentpass').errors}}</mat-error>
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>{{'anms.passchange.newpass' | translate }}</mat-label>
+                    <input matInput type="password" maxlength="20" placeholder="{{'anms.passchange.newpass' | translate }}" formControlName="newpass">
+                    <mat-error *ngIf="passchangeForm.get('newpass').errors">{{getErrorMessage(passchangeForm,'newpass') | translate:passchangeForm.get('currentpass').errors}}</mat-error>
+                </mat-form-field>
+
+                <mat-form-field>
+                    <mat-label>{{'anms.passchange.repass' | translate }}</mat-label>
+                    <input matInput type="password" maxlength="20" placeholder="{{'anms.passchange.repass' | translate }}" formControlName="repass">
+                    <mat-error *ngIf="passchangeForm.get('repass').errors">{{getErrorMessage(passchangeForm,'repass') | translate:passchangeForm.get('currentpass').errors}}</mat-error>
+                </mat-form-field>
+            </form>
+          </div>
+      </mat-card-content>
+
+      <mat-card-actions class="text-center mb-2">
+        <button mat-raised-button
+                class="btn banking-red-botton"
+                title="{{'anms.passchange.change' | translate }}"
+                [disabled] = "!passchangeForm.valid"
+                (click)="changePass()">
+                <mat-icon>vpn_key</mat-icon> {{'anms.passchange.change' | translate }}
+        </button>
+        <button mat-raised-button
+          *ngIf="!session.get().passchange"
+          class="btn banking-red-botton"
+          title="{{'anms.button.return' | translate}}"
+          (click)="back()">
+          <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+</div>
+</section>

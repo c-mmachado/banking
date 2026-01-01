@@ -1,0 +1,62 @@
+
+.color1 {
+  color:rgba(255,0,0,0.6);
+}
+.color2 {
+  color:rgba(255,116,0,0.6);
+}
+.color3 {
+  color:rgba(0,153,153,0.6);
+}
+.color4 {
+  color:rgba(0,204,0,0.6);
+}
+.color5 {
+  color:rgba(153,153,153,0.6);
+}
+.backcolor1 {
+  background-color:rgba(255,0,0,0.6);
+}
+.backcolor2 {
+  background-color:rgba(255,116,0,0.6);
+}
+.backcolor3 {
+  background-color:rgba(0,153,153,0.6);
+}
+.backcolor4 {
+  background-color:rgba(0,204,0,0.6);
+}
+.backcolor5 {
+  background-color:rgba(153,153,153,0.6);
+}
+
+tr.mat-header-row, tr.mat-header-row:first-of-type, tr.mat-header-row:last-of-type,
+tr.mat-footer-row, tr.mat-footer-row:first-of-type, tr.mat-footer-row:last-of-type,
+tr.mat-row {
+  height: 28px !important;
+}
+
+th.mat-header-cell, th.mat-header-cell:first-of-type, th.mat-header-cell:last-of-type {
+  border: 1px solid #eee !important;
+  background-color: #f00;
+  color: #fff;
+  padding: 2px !important;
+  text-align: center !important;
+  font-weight: bold !important;
+}
+td.mat-cell, td.mat-cell:first-of-type, td.mat-cell:last-of-type {
+  border: 1px solid #eee !important;
+  text-align: right;
+  padding: 2px !important;
+}
+td.mat-footer-cell:first-of-type, td.mat-footer-cell, td.mat-footer-cell:last-of-type {
+  border: 1px solid #eee !important;
+  background-color: #999;
+  color: #fff;
+  padding: 2px !important;
+  text-align: right;
+  font-weight: bold !important;
+}
+.table_grey {
+  background-color: #999;
+}

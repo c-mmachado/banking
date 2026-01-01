@@ -1,0 +1,89 @@
+<section id="upload">
+    <div class="container">
+        <mat-card class="mt-2">
+            <mat-card-title>
+                <p *ngIf="useridSelected=='new'">{{'Alta de Usuario' | translate }}</p>
+                <p *ngIf="useridSelected!='new'">{{'Modificación de Usuario' | translate }}</p>
+            </mat-card-title>
+
+            <mat-card-subtitle>
+                <div class="row">
+                    <div class="col-12 text-right">
+
+                        <button *ngIf="useridSelected!='new'" mat-raised-button
+                        class="btn banking-gris-botton mr-2"
+                        (click)="changepwd()">
+                            <mat-icon>vpn_key</mat-icon> {{'Cambiar Contraseña' | translate}}
+                        </button>
+
+                        <!--<button mat-raised-button
+                        class="btn banking-gris-botton mr-2"
+                        (click)="permisos()">
+                            <mat-icon>thumbs_up_down</mat-icon> {{'Permisos' | translate}}
+                        </button>-->
+
+                        <!--<button mat-raised-button
+                        class="btn banking-gris-botton mr-2"
+                        (click)="mailing()">
+                            <mat-icon>local_post_office</mat-icon> {{'Mailing' | translate}}
+                        </button>-->
+
+                        <button [disabled]="datosUsuario.usuarioForm.invalid" mat-raised-button
+                        class="btn banking-red-botton mr-2"
+                        (click)="save()">
+                            <mat-icon>save</mat-icon> {{'anms.button.save' | translate}}
+                        </button>
+<!--{{datosUsuario.usuarioForm.valid}}-->
+                        <button mat-raised-button
+                        class="btn banking-gris-botton mt-0"
+                        matTooltip="{{'anms.button.return' | translate}}"
+                        (click)="back()">
+                            <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-success text-center font-weight-bold">{{msgformSucess | translate }}</div>
+                <!-- NOTA: NO COMPILA
+                <div *ngIf="datosUsuario.usuarioForm.errors?.invalidEmailcpy && (datosUsuario.usuarioForm.touched || usuarioForm.dirty)" class="text-danger text-center font-weight-bold">{{'Email y repeticion no coinciden' | translate}}</div>
+                -->
+                <div *ngIf="msgform" class="text-danger text-center font-weight-bold">{{msgform}}</div>
+            </mat-card-subtitle>
+
+            <mat-card-content class="m-2 px-3">
+                <mat-accordion  class="w-100 mt-5">
+                    <mat-expansion-panel [expanded]="step === 0" (opened)="step = 0">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <mat-icon>person_pin</mat-icon>&nbsp;<strong>{{'Datos del usuario' | translate}}</strong>
+                            </mat-panel-title>
+                            <mat-panel-description>
+                                &nbsp;
+                            </mat-panel-description>
+                        </mat-expansion-panel-header>
+
+                        <app-datos-usuario #datosUsuario (changeUserRol)="changeUserRol($event)" (updateMsgform)="updateMsgform($event)"></app-datos-usuario>
+
+                    </mat-expansion-panel>
+
+                    <mat-expansion-panel [hidden]="datosUsuario.usuarioForm.get('rol').value == 'ADMIN'" [expanded]="step === 2" (opened)="step = 2">
+                        <mat-expansion-panel-header>
+                            <mat-panel-title>
+                                <mat-icon>thumbs_up_down</mat-icon>&nbsp;<strong>{{'Permisos' | translate}}</strong>
+                            </mat-panel-title>
+                            <mat-panel-description>
+                                &nbsp;
+                            </mat-panel-description>
+                        </mat-expansion-panel-header>
+
+
+                        <app-permits #permits [userRol]="datosUsuario.usuarioForm.get('rol').value" ></app-permits>
+
+                    </mat-expansion-panel>
+
+                </mat-accordion>
+
+            </mat-card-content>
+        </mat-card>
+    </div>
+</section>

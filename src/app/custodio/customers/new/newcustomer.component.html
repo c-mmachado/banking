@@ -1,0 +1,54 @@
+<section id="newCustomer">
+  <mat-card>
+    <div class="row align-items-center">
+      <div class="d-block d-sm-inline mx-auto col-12 col-md-3 col-lg-2">
+        <img  *ngIf="customer"
+              src="assets/img/customers/{{ customer?.image }}"  
+              alt="{{ customer?.image }}"  
+              height="60">
+              &#160;
+      </div>
+      <mat-form-field class="col-12 col-md-9 col-lg-10">
+          <mat-select placeholder="{{ 'anms.customers.placeholder' | translate }}" 
+                    (selectionChange)="changed($event.value);">
+            <mat-option *ngFor="let customer of customers" 
+                        [value]="customer">
+                <img    src="assets/img/customers/{{ customer.image }}"  
+                        alt="{{ customer.image }}" 
+                        width="80" 
+                        height="40">
+                        &#160;
+                <small>
+                    {{ customer.name }}
+                </small>
+            </mat-option>
+          </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div>
+      <div    class="row m-auto p-auto" 
+              *ngIf="errorMsg">
+        <p class="text-center col-12">
+          <strong style="color: red;">
+            {{ errorMsg }}
+          </strong>
+        </p>
+      </div>
+
+      <button mat-raised-button 
+              [disabled]="!customer"
+              color="warn"
+              (click)="finished()"
+              class="btn rounded-btn mx-1 my-1">
+                  {{ 'anms.customers.finish' | translate }}
+      </button>
+      <button mat-raised-button 
+              color="warn" 
+              (click)="canceled()"
+              class="btn rounded-btn mx-1 my-1">
+          {{ 'anms.customers.cancel' | translate }}
+      </button>
+    </div>
+  </mat-card>
+</section>

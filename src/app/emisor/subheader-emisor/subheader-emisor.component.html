@@ -1,0 +1,109 @@
+<section id="subheader" >
+  <div class="container">
+      <div class="row pr-0">
+          <div class="col-lg-4">
+            <button mat-raised-button
+              class="btn mr-2"
+              title="{{'amns.emisor.publicaciones' | translate }}"
+              [class.btn-outline-danger]="!esBorrador"
+              (click)="clickButton('publicacion')">
+              <mat-icon *ngIf="publicationsCount==0">clear</mat-icon>
+              <mat-icon *ngIf="publicationsCount>1 && listShown">expand_less</mat-icon>
+              <mat-icon *ngIf="publicationsCount>1 && !listShown">expand_more</mat-icon>
+              {{'amns.emisor.publicaciones' | translate }}
+            </button>
+            <button mat-raised-button
+              *ngIf="dataSession.admin"
+              title="{{'amns.emisor.borrador' | translate }}"
+              class="btn"
+              [class.btn-outline-danger]="esBorrador"
+              (click)="clickButton('borrador')">
+              <mat-icon>tab_unselected</mat-icon>
+              {{'amns.emisor.borrador' | translate }}
+            </button>
+        </div>
+          <div class="col-lg-8 text-right pr-0">
+              <button mat-raised-button
+                *ngIf="dataSession.admin && !esBorrador && publicationsCount>0"
+                title="{{'anms.Delete' | translate}}"
+                class="btn banking-red-botton mr-2"
+                (click)="deletePub()">
+                <mat-icon>delete</mat-icon> {{'anms.Delete' | translate}}
+              </button>
+              <button mat-raised-button
+                *ngIf="dataSession.admin && esBorrador"
+                title="{{'anms.button.publish' | translate}}"
+                class="btn banking-red-botton btn-success mr-2"
+                (click)="publishPub()">
+                <mat-icon>check_circle_outline</mat-icon> {{'anms.button.publish' | translate}}
+              </button>
+              <button mat-raised-button
+                *ngIf="dataSession.admin && esBorrador"
+                title="{{'anms.button.save' | translate}}"
+                class="btn banking-red-botton mr-2"
+                (click)="savePub()">
+                <mat-icon>save</mat-icon> {{'anms.button.save' | translate}}
+              </button>
+              <button mat-raised-button
+                *ngIf="dataSession.admin && esBorrador && copyDraft"
+                title="{{'anms.button.copydraft' | translate}}"
+                class="btn banking-red-botton btn-success mr-2"
+                (click)="rellenarBorrador()">
+                <mat-icon>bookmarks</mat-icon>{{'anms.button.copydraft' | translate}}
+              </button>
+              <button mat-raised-button
+                  title="{{'anms.button.return' | translate}}"
+                  class="btn banking-red-botton"
+                  (click)="back()">
+                  <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+              </button>
+          </div>
+          <div class="col-12 mt-2">
+            <div class="row p-2 border rounded" *ngIf="listShown"  >
+                  <div class="col-12" (click)="selectPublication(item)"
+                    *ngFor="let item of this.publicationsList; let i = index; last as last">
+                      <span
+                        class="w-100 clickableItem"
+                        style="display:block;"
+                        [class.text-danger]="currentPub && item.pubid == currentPub.pubid">
+                          <mat-icon>assignment</mat-icon>
+                          <span class="ml-1" style="position:relative; top:-6px;">
+                              {{item.date | date:'d/M/yyyy'}} {{item.time}} - {{item.title}}
+                          </span>
+                      </span>
+                  </div>
+              </div>
+              <div class="row p-2 border rounded  bg-light" *ngIf="dataSession.admin && esBorrador && !listShown">
+                    <mat-form-field class="col-12">
+                        <input matInput  [(ngModel)]="currentPub.title" placeholder="{{'amns.emisor.borrador.title' | translate}}">
+                    </mat-form-field>
+                    <mat-form-field class="col-2">
+                        <input matInput [matDatepicker]="picker" [(ngModel)]="currentPub.date" placeholder="{{'amns.emisor.borrador.date' | translate}}">
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+
+                      <mat-form-field class="col-2">
+                          <input matInput type="time"  [(ngModel)]="currentPub.time" placeholder="{{'amns.emisor.borrador.hour' | translate}}">
+                      </mat-form-field>
+
+                      <mat-form-field class="col-12">
+                          <input matInput  [(ngModel)]="currentPub.comments" placeholder="{{'amns.emisor.borrador.comments' | translate}}">
+                      </mat-form-field>
+              </div>
+            </div>
+          </div>
+
+      <div class="row mt-3" *ngIf="currentPub && !esBorrador">
+          <div class="col-12">
+              <h5>
+                <strong>{{currentPub.title}}</strong>
+                [{{currentPub.date | date:'d/M/yyyy'}} {{currentPub.time}}]
+                <small><br>{{currentPub.comments}}</small>
+              </h5>
+          </div>
+          <br>
+      </div>
+</div>
+
+</section>

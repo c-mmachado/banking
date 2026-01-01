@@ -1,0 +1,26 @@
+<section id="electronic">
+  <div class="container" [@simpleFadeAnimation]="'in'">
+      <br>
+      <div class="row">
+        <app-breadcrum  class="col-12"></app-breadcrum>
+        <app-subheader-emisor
+            class="col-12"
+            [typeInfo]="'electronic-board'"
+            (changed)="loadData($event)"
+            (save)="savePub($event)">
+        </app-subheader-emisor>
+    </div>
+
+    <div *ngIf="reportElectronico" class="row mt-3" >
+        <div class="col-12 text-center">
+          <strong>Voto electrónico</strong>
+        </div>
+        <div class="col-12 my-3">
+          <mat-card class="border">
+            <app-download-pdfexcel  *ngIf="reportElectronico" [report]="reportElectronico"></app-download-pdfexcel>
+          </mat-card>
+        </div>
+    </div>
+
+  </div>
+</section>

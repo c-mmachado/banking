@@ -1,0 +1,9 @@
+#permits { 
+    table {
+        tr {
+            &:first-child {
+                background-color:#eee;
+            }
+        }
+    }
+}

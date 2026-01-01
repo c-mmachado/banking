@@ -1,0 +1,17 @@
+<mat-card class="border p-0">
+    <mat-card-header class="px-3 pt-3">
+        <mat-card-title class="pb-0">{{ 'amns.emisor.' + option.id | translate }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content class="px-3 mb-0 text-center">
+        <mat-divider ></mat-divider><br>
+        <img src="assets/img/cajones/{{option.image}}">
+    </mat-card-content>
+    <mat-card-actions class="p-3 pt-0 text-right">
+        <button mat-raised-button
+        title="{{'anms.meetings.select' | translate}}"
+        class="btn banking-red-botton"
+        (click)="clicked(option)">
+        <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+        </button>
+    </mat-card-actions>
+  </mat-card>

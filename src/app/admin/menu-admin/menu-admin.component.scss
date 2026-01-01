@@ -1,0 +1,35 @@
+#menu-admin {
+    .mat-card {
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+
+        .mat-card-header{
+            background-color: #FAFAFA;
+            display: flex;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+            align-items: stretch;
+            align-content: stretch;
+
+            .mat-icon{
+                padding: 10px 50px 10px 0;
+                font-size: 40px;
+                width: 20%;
+                height: 100%;
+            }
+            .mat-card-title{
+                padding: 10px 0;
+                width: 80%;
+                height: 100%;
+                font-size: 18px;
+            }
+        }
+        .mat-card-content {
+            display: flex;
+            flex: 1;
+
+        }
+    }
+}

@@ -1,0 +1,38 @@
+#main-header {
+    .mat-toolbar{
+        background: red;
+        color: white;
+
+        .mat-toolbar-row {
+            span {
+                margin-left: 10px;
+            }
+            .align-right-buttons {
+                margin-left:auto;
+            }
+            .language-selector {
+                width:50px;
+                margin-left:10px;    
+            }
+        }
+    }
+    
+    @media only screen and (max-width: 575px) {
+        .hide-button-xss {
+            display: none;
+        }
+        .center-logo-xss {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .align-right-buttons{
+            margin-left: auto;
+        }
+    }
+
+    @media only screen and (min-width: 576px) and (max-width: 992px){
+        .hide-button-xs {
+            display: none;
+        }
+    }
+}

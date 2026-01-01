@@ -1,0 +1,10 @@
+<section id="meetings" [@simpleFadeAnimation]="'in'">
+  <div class="container">
+    <div *ngIf="meetings" class="row">
+      <div *ngFor="let meeting of meetings" class="col-4">
+          <app-meeting [user]="user" [meeting]="meeting"></app-meeting>
+      </div>
+
+    </div>
+  </div>
+</section>

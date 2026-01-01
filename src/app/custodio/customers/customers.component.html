@@ -1,0 +1,123 @@
+<section id="custodians">
+  <div *ngIf="meeting" class="container" [@simpleFadeAnimation]="'in'">
+      <div class="row">
+          <br>
+          <app-breadcrum class="col-12" ></app-breadcrum>
+
+          <div class="col-12 mx-auto text-right">
+            <button mat-raised-button
+              title="{{'anms.button.return' | translate}}"
+                    class="btn banking-red-botton mt-0"
+                    (click)="back()">
+            <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+            </button>
+          </div>
+          <div *ngIf="errorMsg"
+              class="col-12 text-center text-danger">
+              <strong> {{ errorMsg }}</strong>
+          </div>
+          <div *ngIf="successMsg"
+              class="col-12 text-center text-success">
+              <strong>{{ successMsg }}</strong>
+          </div>
+      </div>
+      <div class="row mt-4">
+          <div class="col py-1">
+              <mat-card class="border p-0 h-100">
+                <mat-card-header class="px-3 pt-3">
+                  <mat-icon mat-card-avatar
+                      class="align-middle"
+                      title="{{ 'anms.customers.editvotes' | translate}}">assignment
+                    </mat-icon>
+                  <mat-card-title class="pb-0">{{ 'anms.customers.editvotes' | translate}}</mat-card-title>
+                </mat-card-header>
+                <mat-card-content class="px-3 mb-0">
+                    <mat-divider ></mat-divider><br>
+                    <div class="mt-2">{{ 'anms.customers.editvotes.text' | translate}}</div>
+                </mat-card-content>
+                <mat-card-actions class="p-3 pt-0 text-right">
+                    <button mat-raised-button
+                      title="{{ 'anms.customers.editvotes' | translate}}"
+                      class="btn banking-red-botton"
+                      (click)="goToCards()">
+                      <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                    </button>
+                </mat-card-actions>
+              </mat-card>
+          </div>
+          <div class="col py-1"
+              *ngIf="user.aplica!=='GES' || meeting.perms.indexOf('UPLOAD')>=0">
+              <mat-card class="border p-0  h-100">
+                  <mat-card-header class="px-3 pt-3">
+                    <mat-icon mat-card-avatar
+                        class="align-middle"
+                        title="{{ 'anms.customers.uploadvotes' | translate}}">open_in_browser
+                      </mat-icon>
+                    <mat-card-title class="pb-0">{{ 'anms.customers.uploadvotes' | translate}}</mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content class="px-3 mb-0">
+                      <mat-divider ></mat-divider><br>
+                      <div class="mt-2">{{ 'anms.customers.uploadvotes.text' | translate}}</div>
+                  </mat-card-content>
+                  <mat-card-actions class="p-3 pt-0 text-right">
+                      <button mat-raised-button
+                        title="{{ 'anms.customers.uploadvotes' | translate}}"
+                        class="btn banking-red-botton"
+                        [disabled]="meeting.perms.indexOf('UPLOAD')<0 || meeting.confirmed || meeting.over"
+                        (click)="upload()">
+                        <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                      </button>
+                  </mat-card-actions>
+                </mat-card>
+            </div>
+          <div class="col py-1">
+              <mat-card class="border p-0  h-100">
+                  <mat-card-header class="px-3 pt-3">
+                    <mat-icon mat-card-avatar
+                      class="align-middle"
+                      title="{{ 'anms.customers.sendvotes' | translate}}">mail_outline
+                    </mat-icon>
+                    <mat-card-title class="pb-0">{{ 'anms.customers.sendvotes' | translate}}</mat-card-title>
+                  </mat-card-header>
+                  <mat-card-content flex class="px-3 mb-0">
+                      <mat-divider ></mat-divider><br>
+                      <div class="mt-2">{{ 'anms.customers.sendvotes.text' | translate}}</div>
+                  </mat-card-content>
+                  <mat-card-actions class="p-3 text-right">
+                      <button mat-raised-button
+                        title="{{ 'anms.customers.sendvotes' | translate}}"
+                        class="btn banking-red-botton"
+                        [disabled]="meeting.perms.indexOf('SEND')<0 || meeting.cards===0 || meeting.confirmed || meeting.over"
+                        (click)="send()">
+                        <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                      </button>
+                  </mat-card-actions>
+                </mat-card>
+          </div>
+          <div class="col py-1">
+            <mat-card class="border p-0  h-100">
+              <mat-card-header class="px-3 pt-3">
+                <mat-icon mat-card-avatar
+                  title="{{ 'anms.customers.confirmvotes' | translate}}"
+                  class="align-middle">check_circle_outline</mat-icon>
+                <mat-card-title class="pb-0">{{ 'anms.customers.confirmvotes' | translate}}</mat-card-title>
+              </mat-card-header>
+              <mat-card-content class="px-3 mb-0">
+                  <mat-divider ></mat-divider><br>
+                  <div class="mt-2">{{ 'anms.customers.confirmvotes.text' | translate}}</div>
+              </mat-card-content>
+              <mat-card-actions class="p-3 pt-0 text-right">
+                  <button mat-raised-button
+                    title="{{ 'anms.customers.confirmvotes' | translate}}"
+                    type="button"
+                    class="btn banking-red-botton"
+                    [disabled]="(meeting.perms.indexOf('CONFIRM')<0) || meeting.sent!=='S' || meeting.confirmed || meeting.over"
+                    (click)="confirm()">
+                    <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+                  </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+      </div>
+  </div>
+</section>

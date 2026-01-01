@@ -1,0 +1,104 @@
+<section id="meeting">
+  <mat-card class="border border-danger">
+    <div class="col-12 text-center pb-2 ">
+      <img mat-card-md-image
+          src="assets/img/meetings/{{ meeting.image }}"
+          alt="{{ meeting.image }}"
+          title="{{ meeting.name }}"
+          class="border">
+    </div>
+    <mat-card-header class="col-12 text-center mb-0">
+      <mat-card-title><small><strong>{{ meeting.name }}</strong></small></mat-card-title>
+      <mat-card-subtitle class="mb-0">
+          <strong>{{ 'anms.meetings.firstcall' | translate }}:</strong> {{ meeting.firstcall | date:'dd/MM/yyyy' }}
+          <mat-icon *ngIf="meeting.call === '1'"
+          class="text-danger align-middle"
+          title="{{ 'anms.meetings.predictably' | translate }} {{ 'anms.meetings.firstcall' | translate }}">arrow_back</mat-icon>
+          <br>
+          <div *ngIf="!meeting.unicaconv">
+              <strong>{{ 'anms.meetings.secondcall' | translate }}:</strong> {{ meeting.secondcall | date:'dd/MM/yyyy' }}
+              <mat-icon *ngIf="meeting.call === '2'"
+              class="text-danger align-middle"
+              title="{{ 'anms.meetings.predictably' | translate }} {{ 'anms.meetings.secondcall' | translate }}">arrow_back</mat-icon>
+          </div>
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content *ngIf="user.aplica!='EMI' || session.getSubstAplica()!='EMI'" class="col-12 mb-0">
+        <mat-divider [inset]="true"></mat-divider>
+        <div class="py-1">
+        <small>
+
+        <div *ngIf="meeting.sinvotos>0">
+            <mat-icon
+              class="text-danger align-middle"
+              title="{{ 'anms.meetings.send' | translate }}">error</mat-icon>
+            &#160;<strong>{{ 'anms.meetings.sinvotos' | translate }}{{meeting.sinvotos}}</strong>
+        </div>
+
+          <div *ngIf="meeting.sent==='S'">
+              <mat-icon
+                class="text-success align-middle"
+                title="{{ 'anms.meetings.send' | translate }}">check_circle</mat-icon>
+              &#160;<strong>{{ 'anms.meetings.send' | translate }}</strong>
+          </div>
+          <div *ngIf="meeting.sent==='E'">
+            <mat-icon
+              class="text-danger align-middle"
+              title="{{ 'anms.meetings.edited' | translate }}">error</mat-icon>
+            &#160;<strong>{{ 'anms.meetings.edited' | translate }}</strong>
+          </div>
+          <div *ngIf="!meeting.sent">
+              <mat-icon ç
+                class="text-warning align-middle"
+                title="{{ 'anms.meetings.notsend' | translate }}">error_outline</mat-icon>
+              &#160;<strong>{{ 'anms.meetings.notsend' | translate }}</strong>
+          </div>
+          <div *ngIf="meeting.confirmed">
+              <mat-icon
+                class="text-success align-middle"
+                title="{{ 'anms.meetings.confirm' | translate }}">check_circle</mat-icon>
+              &#160;<strong>{{ 'anms.meetings.confirm' | translate }}</strong>
+          </div>
+          <div *ngIf="!meeting.confirmed">
+              <mat-icon
+                class="text-warning align-middle"
+                title="{{ 'anms.meetings.notconfirm' | translate }}">error_outline</mat-icon>
+              &#160;<strong>{{ 'anms.meetings.notconfirm' | translate }}</strong>
+          </div>
+        </small>
+      </div>
+      <mat-divider [inset]="true" class="col-12 mb-2"></mat-divider>
+        <div class="alert alert-dark">
+          <div class="row">
+              <div class="col-7">
+                  <strong>{{ 'anms.meetings.accounts' | translate }}:</strong>
+              </div>
+              <div class="col-5 text-right">
+                  {{ meeting.cards | number:'0.0-0':session.languageSelected }}
+              </div>
+              <div class="col-7">
+                  <strong>{{ 'anms.meetings.shares' | translate }}:</strong>
+              </div>
+              <div class="col-5 text-right">
+                  {{ meeting.shares | number:'0.0-0':session.languageSelected }}
+              </div>
+              <div class="col-7">
+                  <strong>{{ 'anms.meetings.lastupdate' | translate }}:</strong>
+              </div>
+              <div class="col-5 text-right">
+                  {{ meeting.lastupdate | date:'dd/MM/yyyy' }}
+              </div>
+          </div>
+        </div>
+    </mat-card-content>
+    <mat-card-actions class="col-12 text-right">
+          <button mat-raised-button
+                  type="button"
+                  title="{{'anms.meetings.select' | translate}}"
+                  class="btn banking-red-botton"
+                  (click)="goMeeting(meeting)">
+                  <mat-icon>arrow_forward</mat-icon> {{'anms.meetings.select' | translate}}
+          </button>
+        </mat-card-actions>
+    </mat-card>
+</section>

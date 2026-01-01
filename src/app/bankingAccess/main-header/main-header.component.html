@@ -1,0 +1,54 @@
+<section id="main-header">
+  <mat-toolbar fixedInViewport="true">
+      <mat-toolbar-row>
+        <img [src]="logo" width="50" title="{{'anms.title' | translate }}"/>
+        <span class="hide-sm hide-button-xss">{{'anms.title' | translate }}</span>
+        <div class="align-right-buttons">
+            <span class="hide-button-xs hide-button-xss">{{sessionInfo?sessionInfo.name:''}} {{sessionInfo?(sessionInfo.userSustitution?'('+sessionInfo.userSustitution+')':''):''}}</span>
+
+            <button mat-icon-button
+                *ngIf="sessionInfo"
+                class="btn banking-botton text-white"
+                title="{{'anms.title.logout' | translate }}"
+                (click)="logoff()">
+                <mat-icon class="md-24 mb-1">power_settings_new</mat-icon>
+            </button>
+
+            <button mat-icon-button
+                *ngIf="sessionInfo"
+                class="btn banking-botton text-white"
+                title="{{'anms.title.user' | translate }}"
+                [matMenuTriggerFor]="menu">
+              <mat-icon *ngIf="sessionInfo.admin; else normalUser" class="md-24 mb-1">supervisor_account</mat-icon>
+              <ng-template #normalUser><mat-icon  class="md-24 mb-1" >person</mat-icon></ng-template>
+            </button>
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item
+                  (click)="passchange()">
+                  <mat-icon>vpn_key</mat-icon>
+                  {{'anms.title.password' | translate }}
+                </button>
+                <button mat-menu-item *ngIf="sessionInfo && sessionInfo.admin && sessionInfo.userSustitution"
+                  (click)="logoffUser()">
+                  <mat-icon>power_settings_new</mat-icon>
+                  {{'anms.title.logout' | translate }} {{ sessionInfo.userSustitution }}
+                </button>
+                <button mat-menu-item
+                  (click)="logoff()">
+                  <mat-icon>power_settings_new</mat-icon>
+                  {{'anms.title.logout' | translate }}
+                </button>
+            </mat-menu>
+
+            <mat-select
+              title="{{ 'anms.title.language' | translate }}"
+              class="language-selector" [(ngModel)]="languageSelected" (selectionChange)="onLanguageSelect($event)"> <!-- [value]="'ES'" -->
+              <mat-option *ngFor="let l of languages" [value]="l.value.toLowerCase()">
+                {{l.text.toUpperCase()}}
+              </mat-option>
+            </mat-select>
+        </div>
+      </mat-toolbar-row>
+  </mat-toolbar>
+  <ngx-spinner size="large" color="red" type="ball-spin"></ngx-spinner>
+</section>

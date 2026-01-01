@@ -1,0 +1,86 @@
+<section id="electronic">
+  <div class="container" [@simpleFadeAnimation]="'in'">
+      <br>
+      <div class="row">
+        <app-breadcrum  class="col-12"></app-breadcrum>
+        <app-subheader-emisor
+          class="col-12"
+          [typeInfo]="'board-tracking'"
+          (changed)="loadData($event)"
+          (save)="savePub($event)">
+        </app-subheader-emisor>
+      </div>
+
+      <div *ngIf="topINE_DS" class="row mt-3" >
+        <div class="col-12 text-center">
+          <strong>{{'amns.emisor.board-tracking.INE' | translate}}</strong>
+        </div>
+        <div class="col-12 my-3">
+          <mat-card class="border">
+            <app-download-pdfexcel  *ngIf="reportINE" [report]="reportINE"></app-download-pdfexcel>
+            <div class="col-12 my-3">
+              <app-table-tracking [tableDS] = "topINE_DS"></app-table-tracking>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+
+      <div *ngIf="topINN_DS" class="row mt-3" >
+        <div class="col-12 text-center">
+          <strong>{{'amns.emisor.board-tracking.INN' | translate}}</strong>
+        </div>
+        <div class="col-12 my-3">
+          <mat-card class="border">
+            <app-download-pdfexcel  *ngIf="reportINN" [report]="reportINN"></app-download-pdfexcel>
+            <div class="col-12 my-3">
+              <app-table-tracking [tableDS] = "topINN_DS"></app-table-tracking>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+
+      <div *ngIf="topMIN_DS" class="row mt-3" >
+        <div class="col-12 text-center">
+          <strong>{{'amns.emisor.board-tracking.MIN' | translate}}</strong>
+        </div>
+        <div class="col-12 my-3">
+          <mat-card class="border">
+            <app-download-pdfexcel *ngIf="reportMIN" [report]="reportMIN"></app-download-pdfexcel>
+            <div class="col-12 my-3">
+              <app-table-tracking [tableDS] = "topMIN_DS"></app-table-tracking>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+
+      <div *ngIf="topREF_DS" class="row mt-3" >
+        <div class="col-12 text-center">
+          <strong>{{'amns.emisor.board-tracking.REF' | translate}}</strong>
+        </div>
+        <div class="col-12 my-3">
+          <mat-card class="border">
+            <app-download-pdfexcel  *ngIf="reportREF" [report]="reportREF"></app-download-pdfexcel>
+            <div class="col-12 my-3">
+              <app-table-tracking [tableDS] = "topREF_DS"></app-table-tracking>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+
+      <div *ngIf="topDEL_DS" class="row mt-3" >
+        <div class="col-12 text-center">
+          <strong>{{'amns.emisor.board-tracking.DEL' | translate}}</strong>
+        </div>
+        <div class="col-12 my-3">
+          <mat-card class="border">
+            <app-download-pdfexcel  *ngIf="reportDEL" [report]="reportDEL"></app-download-pdfexcel>
+            <div class="col-12 my-3">
+              <app-table-tracking [tableDS] = "topDEL_DS"></app-table-tracking>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+
+<br><br><br>
+</div>
+</section>

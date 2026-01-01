@@ -1,0 +1,53 @@
+<section id="customer">
+    <mat-card (click)="clicked(customer)">
+        <div class="row">
+            <div class="col-md-3">
+                <img    src="assets/img/customers/{{ customer.image }}"
+                        alt="{{ customer.image }}"
+                        height="60">
+            </div>
+            <div class="col-md-5 text-left customerUpdates">
+                <h5>
+                    {{ customer.name }}
+                </h5>
+                <span>
+                    <strong>
+                    {{ 'anms.customers.fileupdates' | translate }}:
+                    </strong>
+                    {{ customer.updates }}
+                    <br>
+                    <strong>
+                    {{ 'anms.customers.lastupdate' | translate }}:
+                    </strong>
+                    {{ customer.lastupdate }}
+                </span>
+            </div>
+
+            <div class="col-md-3 text-left">
+                    <br>
+                    <strong>{{ 'anms.customers.cards' | translate }}:</strong>
+                    {{ customer.cards }}
+                    <br>
+                    <strong>{{ 'anms.customers.shares' | translate }}:</strong>
+                    {{ customer.shares }}
+            </div>
+
+            <div class="d-inline-block col-md-1 text-left">
+                <div    class="m-auto"
+                        style="width: 20px; padding-top: 5px; color: red; font-size: inherit;">
+                    <mat-card-actions (click)="removed(customer)">
+                        <mat-chip-list>
+                            <mat-chip   (click) = "removed(customer)"
+                                        selected
+                                        matTooltip="{{ 'anms.customers.remove' | translate }}">
+                                <mat-icon   (click) = "removed(customer)"
+                                            >delete</mat-icon>
+                            </mat-chip>
+                            {{ 'anms.customers.removeshort' | translate }}
+                        </mat-chip-list>
+                    </mat-card-actions>
+                </div>
+            </div>
+        </div>
+    </mat-card>
+</section>

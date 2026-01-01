@@ -1,0 +1,16 @@
+<div class="col-12 text-right">
+    <button mat-raised-button
+    *ngIf="report.pdf"
+    title="PDF"
+    (click)="getReport(report.pdf)"
+    class="btn mx-1">
+      <img src="assets/img/common/file_extension_pdf.png" alt="PDF" width="30">
+    </button>
+    <button mat-raised-button
+    *ngIf="report.excel"
+    title="EXCEL"
+    (click)="getReport(report.excel)"
+    class="btn mx-0">
+      <img src="assets/img/common/file_extension_excel.png" alt="EXCEL" width="30">
+  </button>
+</div>

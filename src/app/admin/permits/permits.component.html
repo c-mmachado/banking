@@ -1,0 +1,100 @@
+<section id="permits">
+    <form [formGroup]="itensPermisosFormGroup">
+        <div *ngIf="msgform" class="text-danger text-center font-weight-bold">{{msgform}}</div>
+
+        <table mat-table [dataSource]="juntasYpermisosSource" 
+        formArrayName="itemsPermisosFormArray"
+        matSort 
+        matSortDisableClear
+        matSortActive="name"
+        matSortDirection="asc"
+        class="w-100">
+
+            <ng-container matColumnDef="logo">
+                <th mat-header-cell *matHeaderCellDef>&nbsp;</th>
+                <td mat-cell *matCellDef="let element; let i = index;"><img src="assets/img/meetings/{{element.logo}}" width="100px"/></td>
+            </ng-container>
+
+            <ng-container matColumnDef="name">
+                <th mat-header-cell *matHeaderCellDef mat-sort-header>Junta</th>
+                <td mat-cell *matCellDef="let element let i = index;">{{element.name}}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="send">
+                <th mat-header-cell *matHeaderCellDef>{{'Send' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i">
+                    <mat-checkbox formControlName="send"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="upload">
+                <th mat-header-cell *matHeaderCellDef>{{'Upload' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i">
+                    <mat-checkbox formControlName="upload"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="delete">
+                <th mat-header-cell *matHeaderCellDef>{{'Delete' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i">
+                    <mat-checkbox formControlName="delete"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="confirm">
+                <th mat-header-cell *matHeaderCellDef>{{'Confirm' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i">
+                    <mat-checkbox formControlName="confirm"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="save">
+                <th mat-header-cell *matHeaderCellDef>{{'Save' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i">
+                    <mat-checkbox formControlName="save"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="junta">
+                <th mat-header-cell *matHeaderCellDef class="text-center">{{'Junta' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i" class="text-center">
+                    <mat-checkbox formControlName="junta"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="quorum">
+                <th mat-header-cell *matHeaderCellDef class="text-center">{{'Quorum' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i" class="text-center">
+                    <mat-checkbox formControlName="quorum"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="antecipo">
+                <th mat-header-cell *matHeaderCellDef class="text-center">{{'Antecipo' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i" class="text-center">
+                    <mat-checkbox formControlName="antecipo"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="seguimiento">
+                <th mat-header-cell *matHeaderCellDef class="text-center">{{'Seguimiento' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i" class="text-center">
+                    <mat-checkbox formControlName="seguimiento"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <ng-container matColumnDef="voto">
+                <th mat-header-cell *matHeaderCellDef class="text-center">{{'Voto' | translate }}</th>
+                <td mat-cell *matCellDef="let element; let i = index;" [formGroupName]="i" class="text-center">
+                    <mat-checkbox formControlName="voto"></mat-checkbox>
+                </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>        
+        </table> 
+        <div class="w-100 text-right">
+            <mat-paginator [length]="resultsLength" [pageSizeOptions]="[5, 10, 20]" showFirstLastButtons></mat-paginator>
+        </div>       
+    </form>
+</section>

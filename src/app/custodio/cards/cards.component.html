@@ -1,0 +1,276 @@
+<section id="cards" *ngIf="meeting && cardsSrc">
+  <div *ngIf="meeting" class="container" [@simpleFadeAnimation]="'in'">
+    <app-breadcrum></app-breadcrum>
+
+    <app-confirmation *ngIf="inConfirmMode"></app-confirmation>
+
+    <div *ngIf="!inConfirmMode" class="row">
+
+        <div class="col-12 mx-auto text-right">
+            <button mat-raised-button
+              *ngIf="meeting.perms.indexOf('SAVE')>=0 && !meeting.confirmed && !meeting.over"
+              title="{{'anms.cards.add' | translate}}"
+              class="btn banking-red-botton mr-sm-2"
+              (click)="add()">
+              <mat-icon>note_add</mat-icon>
+              {{'anms.cards.add' | translate}}
+            </button>
+
+            <button mat-raised-button
+              *ngIf="(user.aplica=='GES' || session.getSubstAplica()=='GES') && meeting.perms.indexOf('SAVE')>=0 && !meeting.confirmed && !meeting.over"
+              title="{{'anms.cards.add' | translate}}"
+              class="btn banking-red-botton mr-sm-2"
+              [disabled] = "cardsSrc.data.length === 0"
+              (click)="globalvote()">
+              <mat-icon>equalizer</mat-icon>
+              {{'anms.cards.globalvote' | translate}}
+            </button>
+
+            <button mat-raised-button
+            *ngIf="(user.aplica=='GES' || session.getSubstAplica()=='GES') && meeting.perms.indexOf('SAVE')>=0 && !meeting.confirmed && !meeting.over"
+            title="{{'anms.cards.add' | translate}}"
+            class="btn banking-red-botton mr-sm-2"
+            (click)="importData()">
+            <mat-icon>assignment_returned</mat-icon>
+            {{'anms.cards.importdata' | translate}}
+          </button>
+
+            <button mat-raised-button
+              class="btn banking-red-botton mr-sm-2"
+              title="{{'anms.cards.excel' | translate}}"
+              [disabled] = "cardsSrc.data.length === 0"
+              [matMenuTriggerFor]="menu">
+                <mat-icon >save_alt</mat-icon>
+                {{'anms.cards.excel' | translate}}
+            </button>
+
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item
+                title="{{'anms.cards.excel.list' | translate}}"
+                (click)="excel()">
+                  <mat-icon >view_list</mat-icon>
+                  {{'anms.cards.excel.list' | translate}}
+                </button>
+
+                <button mat-menu-item
+                  title="{{'anms.cards.excel.detail' | translate}}"
+                  (click)="excelSan()">
+                  <mat-icon >view_module</mat-icon>
+                  {{'anms.cards.excel.detail' | translate}}
+                </button>
+
+            </mat-menu>
+
+            <button mat-raised-button
+              class="btn banking-red-botton mr-sm-2"
+              title="{{'anms.cards.download' | translate}}"
+              [disabled] = "cardsSrc.data.length === 0"
+              (click)="downloadlistcards()">
+              <mat-icon>picture_as_pdf</mat-icon>
+              {{'anms.cards.download' | translate}}
+            </button>
+
+            <button mat-raised-button
+            *ngIf="localStorageData.admin && meeting.confirmed"
+            class="btn banking-gris-botton mr-sm-2"
+            title="{{'anms.cards.excel' | translate}}"
+            (click)="confirmations()">
+            <mat-icon >save_alt</mat-icon>
+            {{'anms.cards.letter' | translate }}
+          </button>
+
+
+            <button mat-raised-button
+              class="btn banking-red-botton"
+              title="{{'anms.button.return' | translate}}"
+              (click)="back()">
+              <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+            </button>
+        </div>
+
+
+      </div>
+
+
+    <div *ngIf="errorMsg" class="row">
+      <div class="col-12 m-auto p-auto text-center text-danger" >
+        <strong>{{ errorMsg }}</strong>
+      </div>
+    </div>
+    <div  *ngIf="successMsg" class="row">
+        <div class="col-12 m-auto p-auto text-center text-success">
+          <strong>{{ successMsg }}</strong>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-right">
+          <mat-form-field>
+            <mat-label>
+              {{ 'anms.cards.filter' | translate }}
+            </mat-label>
+            <input matInput
+                  (keyup)="applyFilter($event.target.value)"
+                  placeholder="{{'anms.instructions.filter' | translate }}" >
+            <mat-icon matSuffix title="{{ 'anms.cards.filter' | translate }}">youtube_searched_for</mat-icon>
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-toolbar *ngIf="cardsSrc.data.length === 0"
+                        class="text-center">
+            <div class="col-4 m-auto text-center">
+                <strong><small>{{ 'anms.cards.norecords' | translate }}</small></strong>
+            </div>
+          </mat-toolbar>
+        </div>
+        <div class="col-12" *ngIf="cardsSrc.data.length > 0">
+          <table mat-table
+              [dataSource]="cardsSrc"
+              multiTemplateDataRows
+              matSort
+              matSortDisableClear
+              matSortActive="refere"
+              matSortDirection="desc"
+              class="w-100">
+
+          <ng-container matColumnDef="refere">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header>
+              <strong>{{ 'anms.cards.reference' | translate }}</strong>
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <strong>{{ element.refere }}</strong>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="num">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header>
+              <strong>{{ 'anms.cards.number' | translate }}</strong>
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <strong>{{ element.num }}</strong>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="shareholder">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header>
+              <strong>{{ 'anms.cards.shareholder' | translate }}</strong>
+            </th>
+            <td mat-cell *matCellDef="let element">
+              <strong>{{ element.name | uppercase}}</strong>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="shares">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header>
+              <strong>{{ 'anms.cards.shares' | translate }}</strong>
+            </th>
+            <td mat-cell *matCellDef="let element" class="text-right pr-2">
+              <strong>{{ element.shares | number:'0.0-0':session.languageSelected }}</strong>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="voteType">
+            <th mat-header-cell class="table-header" *matHeaderCellDef mat-sort-header>
+              <strong>{{ 'anms.votos.figuraParticipacion' | translate }}</strong>
+            </th>
+            <td mat-cell style="text-transform: uppercase;" *matCellDef="let element">
+              <strong>
+                <div [ngSwitch]="element.voteType">
+                  <div *ngSwitchCase="'REP'">
+                      {{'anms.votos.votetype.REP' | translate}}
+                  </div>
+                  <div *ngSwitchCase="'DEL'">
+                      {{'anms.votos.votetype.DEL' | translate}}
+                  </div>
+                  <div *ngSwitchCase="'DTI'">
+                      {{'anms.votos.votetype.DTI' | translate}}
+                  </div>
+                  <div *ngSwitchDefault>
+                     {{element.voteType}}
+                  </div>
+                </div>
+              </strong>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="buttons">
+            <th mat-header-cell class="table-header" *matHeaderCellDef></th>
+            <td mat-cell style="text-transform: uppercase;" *matCellDef="let element">
+              <mat-icon
+                *ngIf="element.voteType!=='REP' && !element.convotos"
+                title="{{'anms.cards.warning.novotes' | translate}}"
+                class="text-warning pt-2">warning</mat-icon>
+                <mat-card-actions class="mx-auto"
+                                style="float: right; margin-bottom: 0px; padding: 3px; text-align: right;">
+                <mat-chip-list>
+                  <mat-chip
+                    style="cursor: pointer; background: #de413a; color: white;"
+                    title="{{ 'anms.cards.review' | translate }}"
+                    (click) = "edit(element)">
+                      <mat-icon *ngIf="meeting.perms.indexOf('SAVE')>=0 && !meeting.confirmed && !meeting.over">create</mat-icon>
+                      <mat-icon *ngIf="meeting.perms.indexOf('SAVE')<0 || meeting.confirmed || meeting.over">remove_red_eye</mat-icon>
+                  </mat-chip>
+                  <mat-chip
+                      *ngIf="meeting.perms.indexOf('SAVE')>=0 && !meeting.confirmed && !meeting.over"
+                      style="cursor: pointer; background: #de413a; color: white;"
+                      title="{{ 'anms.cards.delete' | translate }}"
+                      (click) = "remove(element)">
+                    <mat-icon >delete</mat-icon>
+                  </mat-chip>
+                  <mat-chip
+                      style="cursor: pointer; background: #de413a; color: white;"
+                      title="{{ 'anms.cards.pdf' | translate }}"
+                      (click) = "downcards(element)">
+                    <mat-icon>picture_as_pdf</mat-icon>
+                  </mat-chip>
+                </mat-chip-list>
+              </mat-card-actions>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="voteTypeDetail">
+            <td mat-cell *matCellDef="let element" [attr.colspan]="displayedColumns.length">
+              <div  [@detailExpand]="element === selected ? 'expanded' : 'collapsed'"
+                    class="expandable-content p-2 m-2 rounded border"
+                    *ngIf="element?.voteType === 'REP'">
+                <div class="row ">
+                  <div class="col-12 m-1">
+                    <strong>{{ 'anms.votos.nifrepresentante' | translate }}:</strong>
+                    {{ element.nifrepresentante }}
+                    <br>
+                  </div>
+                  <div class="col-12 m-1">
+                    <strong>{{ 'anms.votos.nbrepresentante' | translate }}:</strong>
+                    {{ element.nbrepresentante }}
+                    <br>
+                  </div>
+                  <div class="col-12 m-1">
+                    <strong>{{ 'anms.votos.nbclientetarjeta' | translate }}:</strong>
+                    {{ element.nametarjeta }}
+                  </div>
+                </div>
+              </div>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns" class="regular-row"
+              [class.expanded-row]="selected === row"
+              (click)="selected = selected === row ? null : row">
+          </tr>
+          <tr mat-row *matRowDef="let row; columns: ['voteTypeDetail']" class="expanded-row">
+          </tr>
+        </table>
+        <!--
+        <mat-paginator
+            *ngIf="user.aplica!='GES' && session.getSubstAplica()!='GES'"
+            [length]="resultsLength"
+            [pageSizeOptions]="[30, 60, 90, 120]"
+            showFirstLastButtons>
+        </mat-paginator>
+        -->
+      </div>
+    </div>
+  </div>
+</section>
+

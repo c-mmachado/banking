@@ -1,0 +1,40 @@
+@import '../../bankingAccess/meetings/meetings.component';
+@import '../../bankingAccess/meetings/meeting/meeting.component';
+
+#custodians {
+  @media (max-width: map-get($grid-breakpoints, sm)) {
+      button {
+          min-width: 83.333333333%;
+      }
+  }
+
+  .mat-card {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+
+    .mat-card-header {
+      background-color: #FAFAFA;
+
+      .mat-icon {
+        font-size: 40px;
+      }
+
+      .mat-card-title {
+        font-size: medium;
+        font-weight: bold;
+      }
+    }
+
+    .mat-card-content {
+      display: flex;
+    }
+
+    .mat-card-actions {
+      margin-top: auto;
+    }
+
+  }
+
+
+}

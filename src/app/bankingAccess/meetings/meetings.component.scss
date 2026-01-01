@@ -1,0 +1,18 @@
+.container {
+  margin-top: 20px;
+}
+
+.main-heading {
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+// Overrides global banking-botton class
+.banking-botton {
+    background: #da3833;
+    border-radius: 22px !important;
+    color: white;
+    margin-left:5px !important;
+    margin-right:5px !important;
+    margin-top: 5px !important;
+}

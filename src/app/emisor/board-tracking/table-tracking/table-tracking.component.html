@@ -1,0 +1,41 @@
+<table mat-table [dataSource]="tableDS" class="w-100">
+
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef >{{'amns.emisor.table-tracking.nombre' | translate}}</th>
+      <td mat-cell *matCellDef="let element" class="text-left">
+          <span>{{element.name}}</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="nif">
+      <th mat-header-cell *matHeaderCellDef >{{'amns.emisor.table-tracking.nif' | translate}}</th>
+      <td mat-cell *matCellDef="let element" class="text-center">
+          <span>{{element.nif}}</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="shares">
+      <th mat-header-cell *matHeaderCellDef >{{'amns.emisor.table-tracking.titulos' | translate}}</th>
+      <td mat-cell *matCellDef="let element" class="text-right">
+          <span>{{element.shares | number:'1.0-0'}}</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="capture">
+      <th mat-header-cell *matHeaderCellDef >{{'amns.emisor.table-tracking.captura' | translate}}</th>
+      <td mat-cell *matCellDef="let element" class="text-center">
+          <span>{{'amns.emisor.table-tracking.' + element.capture | translate}}</span>
+      </td>
+    </ng-container>
+
+    <ng-container matColumnDef="capital">
+      <th mat-header-cell *matHeaderCellDef >{{'amns.emisor.table-tracking.capital' | translate}}</th>
+      <td mat-cell *matCellDef="let element" class="text-right">
+          <span>{{element.capital | number:'1.2-2'}}</span>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="tableCols"></tr>
+    <tr mat-row *matRowDef="let row; columns: tableCols;"></tr>
+</table>
+

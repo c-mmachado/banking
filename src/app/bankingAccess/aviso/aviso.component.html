@@ -1,0 +1,28 @@
+<section id="aviso" [@simpleFadeAnimation]="'in'">
+<div class="container">
+    <mat-card class="mt-3">
+      <mat-card-content class="m-2">
+          <h4 class="text-center mb-4"><strong>{{paginaAviso.title}}</strong></h4>
+          <h5 class="text-justify">{{paginaAviso.text}}</h5>
+      </mat-card-content>
+
+      <mat-card-actions class="text-center mb-2">
+        <form [formGroup]="avisoForm">
+            <mat-checkbox class="text-danger" formControlName="checked" required>
+                {{'anms.aviso.acceptCheck' | translate }}
+            </mat-checkbox>
+
+            <button mat-raised-button
+                    class="btn banking-red-botton"
+                    title="{{'anms.aviso.ok' | translate }}"
+                    [disabled]="!avisoForm.valid"
+                    (click)="goOK()">
+                    <mat-icon>check</mat-icon> {{'anms.aviso.ok' | translate }}
+            </button>
+
+        </form>
+
+      </mat-card-actions>
+    </mat-card>
+</div>
+</section>

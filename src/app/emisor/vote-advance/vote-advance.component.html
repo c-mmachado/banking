@@ -1,0 +1,355 @@
+<section id="advance">
+  <div class="container" [@simpleFadeAnimation]="'in'">
+      <br>
+      <div class="row">
+        <app-breadcrum class="col-12"></app-breadcrum>
+        <app-subheader-emisor
+            class="col-12"
+            [typeInfo]="'vote-advance'"
+            (changed)="loadData($event)"
+            (load)="loadDataInBorrador($event)"
+            (save)="savePub($event)">
+        </app-subheader-emisor>
+      </div>
+
+      <div class="row" *ngIf="dataSession.admin && esBorrador">
+          <div class="col-12 my-3">
+              <div class="col-12 border rounded  bg-light">
+                <div class="col-12 text-right my-3">
+                  <button mat-raised-button
+                      class="btn banking-red-botton mr-sm-2"
+                      title="{{'anms.instructions.selectfile' | translate}}"
+                      (click)="fileInput.click()">
+                    <mat-icon>search</mat-icon> {{'anms.instructions.selectfile' | translate}}
+                  </button>
+                  <button mat-raised-button
+                    class="btn banking-red-botton mr-sm-2"
+                    [disabled]="fileSelected==null"
+                    title="{{'anms.emisor.quorum-proyection.uploadfile' | translate}}"
+                    (click)="uploadFile()">
+                    <mat-icon>open_in_browser</mat-icon> {{'anms.emisor.quorum-proyection.uploadfile' | translate}}
+                  </button>
+                </div>
+                <div  class="col-12 my-3">
+                  <input type="file" accept=".pdf" style="display: none" (change)="onFileChanged($event)" #fileInput>
+                  <file-drop headertext=""
+                      title="{{'anms.instructions.dropfiles' | translate}}"
+                      (onFileDrop)="dropped($event)"
+                      (onFileOver)="fileOver($event)"
+                      (onFileLeave)="fileLeave($event)">
+                        <span *ngIf="fileSelected"><strong>{{ fileSelected ? fileSelected.name : null}}</strong></span>
+                        <span *ngIf="!fileSelected">{{'anms.instructions.dropfiles' | translate}}</span>
+                  </file-drop>
+                </div>
+              </div>
+          </div>
+      </div>
+
+      <div class="row" *ngIf="report">
+          <div class="col-12 my-3">
+              <div class="col-12 border rounded">
+                <div class="col-12 my-3">
+                  <app-download-pdfexcel [report]="report"></app-download-pdfexcel>
+                </div>
+              </div>
+          </div>
+      </div>
+
+      <div *ngIf="currentpub" class="row mt-3" >
+        <div class="col-12 text-center">
+            <strong>{{'amns.emisor.vote-advance.resumen' | translate }}</strong>
+        </div>
+
+        <div class="col-12 my-3">
+          <mat-card class="border mb-3">
+              <div *ngIf="dataSession.admin && esBorrador"
+                class="col-12 my-3">
+                  <editor apiKey="{{apiKeyTinyMce}}" [init]="tinymceConfig" [(ngModel)]="dataResumenEjecutivo"></editor>
+              </div>
+              <div class="col-12 mt-3"
+                    *ngIf="!dataSession.admin || !esBorrador"
+                    [innerHtml]="dataResumenEjecutivo | safe : 'html'">
+              </div>
+          </mat-card>
+        </div>
+      </div>
+
+      <div *ngIf="currentpub" class="row mt-3">
+        <div class="col-12 text-center">
+          <strong>{{'amns.emisor.vote-advance.estimacion' | translate}}</strong>
+        </div>
+        <div class="col-12 my-3">
+          <mat-card class="border mb-3">
+            <div *ngIf="dataSession.admin && esBorrador"  class="col-12 text-right">
+              <button mat-icon-button class="btn btn-light" (click)="addSentidoVotoRow()"><mat-icon>control_point</mat-icon></button>
+              <button mat-icon-button class="btn btn-light" (click)="dupSentidoVotoRows()"><mat-icon>control_point_duplicate</mat-icon></button>
+              <button mat-icon-button class="btn btn-light" (click)="delSentidoVotoRows()"><mat-icon>remove_circle_outline</mat-icon></button>
+            </div>
+            <div class="col-12 my-3">
+                <table mat-table [dataSource]="sVotoDS" class="w-100">
+                    <ng-container matColumnDef="top_punto">
+                      <th mat-header-cell *matHeaderCellDef class="bg-white"></th>
+                    </ng-container>
+                    <ng-container matColumnDef="top_acciones">
+                      <th mat-header-cell *matHeaderCellDef colspan="4">{{'amns.emisor.vote-advance.acciones' | translate }}</th>
+                    </ng-container>
+                    <ng-container matColumnDef="top_capsoc">
+                      <th mat-header-cell *matHeaderCellDef colspan="4">{{'amns.emisor.vote-advance.capital' | translate }}</th>
+                    </ng-container>
+
+                    <ng-container matColumnDef="cdpunto">
+                      <th mat-header-cell *matHeaderCellDef>{{'amns.emisor.board-reports.punto' | translate}}</th>
+                      <td mat-cell *matCellDef="let element" class="text-center bg-light font-weight-bolder">
+                        <span *ngIf="!dataSession.admin || !esBorrador">{{element.cdpunto}}</span>
+                        <input *ngIf="dataSession.admin && esBorrador" maxlength="5" class="text-right w-100"
+                          [(ngModel)]="element.cdpunto"/>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="tofor">
+                      <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.board-reports.favor' | translate}}</th>
+                      <td mat-cell *matCellDef="let element" class="text-right">
+                          <span *ngIf="!dataSession.admin || !esBorrador">{{element.tofor | number:'1.0-0'}}</span>
+                          <input *ngIf="dataSession.admin && esBorrador" class="text-right w-100"
+                            OnlyNumber="positive:0"
+                            [(ngModel)]="element.tofor"/>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="against">
+                      <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.board-reports.contra' | translate}}</th>
+                      <td mat-cell *matCellDef="let element" class="text-right">
+                          <span *ngIf="!dataSession.admin || !esBorrador">{{element.against | number:'1.0-0'}}</span>
+                          <input *ngIf="dataSession.admin && esBorrador" class="text-right w-100"
+                            OnlyNumber="positive:0"
+                            [(ngModel)]="element.against"/>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="abstain">
+                      <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.board-reports.abstencion' | translate}}</th>
+                      <td mat-cell *matCellDef="let element" class="text-right">
+                          <span *ngIf="!dataSession.admin || !esBorrador">{{element.abstain | number:'1.0-0'}}</span>
+                          <input *ngIf="dataSession.admin && esBorrador" class="text-right w-100"
+                            OnlyNumber="positive:0"
+                            [(ngModel)]="element.abstain"/>
+                      </td>
+                    </ng-container>
+                    <ng-container matColumnDef="total">
+                      <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.board-reports.total' | translate}}</th>
+                      <td mat-cell *matCellDef="let element" class="text-right">
+                          <span *ngIf="!dataSession.admin || !esBorrador">{{element.total | number:'1.0-0'}}</span>
+                          <input *ngIf="dataSession.admin && esBorrador" class="text-right w-100"
+                            OnlyNumber="positive:0"
+                            [(ngModel)]="element.total"/>
+                      </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="perfor">
+                        <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.board-reports.favor' | translate}}</th>
+                        <td mat-cell *matCellDef="let element" class="text-right">
+                            <span *ngIf="!dataSession.admin || !esBorrador">{{element.perfor | number:'1.2-2'}}</span>
+                            <input *ngIf="dataSession.admin && esBorrador" class="text-right w-100"
+                              OnlyNumber="positive:2"
+                              [(ngModel)]="element.perfor"/>
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="peragainst">
+                        <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.board-reports.contra' | translate}}</th>
+                        <td mat-cell *matCellDef="let element" class="text-right">
+                            <span *ngIf="!dataSession.admin || !esBorrador">{{element.peragainst | number:'1.2-2'}}</span>
+                            <input *ngIf="dataSession.admin && esBorrador" class="text-right w-100"
+                              OnlyNumber="positive:2"
+                              [(ngModel)]="element.peragainst"/>
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="perabstain">
+                        <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.board-reports.abstencion' | translate}}</th>
+                        <td mat-cell *matCellDef="let element" class="text-right">
+                            <span *ngIf="!dataSession.admin || !esBorrador">{{element.perabstain | number:'1.2-2'}}</span>
+                            <input *ngIf="dataSession.admin && esBorrador" class="text-right w-100"
+                              OnlyNumber="positive:2"
+                              [(ngModel)]="element.perabstain"/>
+                        </td>
+                      </ng-container>
+                      <ng-container matColumnDef="pertotal">
+                        <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.board-reports.total' | translate}}</th>
+                        <td mat-cell *matCellDef="let element" class="text-right">
+                            <span *ngIf="!dataSession.admin || !esBorrador">{{element.pertotal | number:'1.2-2'}}</span>
+                            <input *ngIf="dataSession.admin && esBorrador" class="text-right w-100"
+                            OnlyNumber="positive:2"
+                              [(ngModel)]="element.pertotal"/>
+                        </td>
+                      </ng-container>
+
+                      <!-- selector -->
+                      <ng-container matColumnDef="select">
+                        <th mat-header-cell *matHeaderCellDef class="bg-white"></th>
+                        <td mat-cell *matCellDef="let row" class="text-center bg-light">
+                          <mat-checkbox (click)="$event.stopPropagation()"
+                                        (change)="$event ? sVotoSelModel.toggle(row) : null"
+                                        [checked]="sVotoSelModel.isSelected(row)"></mat-checkbox>
+                        </td>
+                      </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="['top_punto','top_acciones','top_capsoc']"></tr>
+                    <tr mat-header-row *matHeaderRowDef="getColumnSentidoVoto()"></tr>
+                    <tr mat-row *matRowDef="let row; columns: getColumnSentidoVoto();"></tr>
+                </table>
+            </div>
+
+            <div *ngIf="dataSession.admin && esBorrador" class="col-12">
+                <div class="alert alert-secondary">
+                    <input class="text-left w-100" placeholder="Disclaimer" [(ngModel)]="disclaimerSentidoVoto"/>
+                </div>
+            </div>
+            <div *ngIf="disclaimerSentidoVoto && !esBorrador" class="col-12">
+                <div class="alert alert-secondary"> {{disclaimerSentidoVoto}}</div>
+            </div>
+
+          </mat-card>
+        </div>
+      </div>
+
+      <div *ngIf="currentpub" class="row mt-3">
+          <div class="col-12 text-center">
+            <strong>{{ 'amns.emisor.vote-advance.detallevotos' | translate }}</strong>
+          </div>
+          <div class="col-12 my-3">
+              <mat-card class="border mb-3">
+                  <div *ngIf="dataSession.admin && esBorrador"  class="col-12 text-right">
+                      <button mat-icon-button class="btn btn-light" (click)="addVotosConfirmadosRow()"><mat-icon>control_point</mat-icon></button>
+                      <button mat-icon-button class="btn btn-light" (click)="dupVotosConfirmadosRows()"><mat-icon>control_point_duplicate</mat-icon></button>
+                      <button mat-icon-button class="btn btn-light" (click)="delVotosConfirmadosRows()"><mat-icon>remove_circle_outline</mat-icon></button>
+                    </div>
+                <div class="col-12 my-3">
+                    <table mat-table [dataSource]="vConfirmadosDS" class="w-100">
+                        <ng-container matColumnDef="top_titular">
+                          <th mat-header-cell *matHeaderCellDef colspan="2">{{'amns.emisor.vote-advance.titular' | translate}}</th>
+                        </ng-container>
+                        <ng-container matColumnDef="top_votos">
+                          <th mat-header-cell *matHeaderCellDef colspan="2">{{'amns.emisor.vote-advance.votos' | translate}}</th>
+                        </ng-container>
+
+                        <ng-container matColumnDef="titulares">
+                          <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.vote-advance.registral' | translate}}</th>
+                          <td mat-cell *matCellDef="let element" class="text-left">
+                            <span *ngIf="!dataSession.admin || !esBorrador">
+                              <span *ngFor="let t of element.titulares">{{t}}<br></span>
+                            </span>
+                            <textarea cdkTextareaAutosize autosize
+                              *ngIf="dataSession.admin && esBorrador"
+                              class="w-100"
+                              [(ngModel)]="element.titulares_text" ></textarea>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="custodio">
+                          <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.vote-advance.custodio' | translate}}</th>
+                          <td mat-cell *matCellDef="let element" class="text-left">
+                              <span *ngIf="!dataSession.admin || !esBorrador">{{element.custodio}}</span>
+                              <input *ngIf="dataSession.admin && esBorrador" class="w-100" [(ngModel)]="element.custodio"/>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="shares">
+                          <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.vote-advance.acciones' | translate }}</th>
+                          <td mat-cell *matCellDef="let element" class="text-right">
+                              <span *ngIf="!dataSession.admin || !esBorrador">{{element.shares | number:'1.0-0'}}</span>
+                              <input *ngIf="dataSession.admin && esBorrador"
+                                      OnlyNumber="positive:0"
+                                      class="text-right w-100" [(ngModel)]="element.shares"/>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="capital">
+                          <th mat-header-cell *matHeaderCellDef class="table_grey">{{'amns.emisor.vote-advance.capital' | translate}}</th>
+                          <td mat-cell *matCellDef="let element" class="text-right">
+                              <span *ngIf="!dataSession.admin || !esBorrador">{{element.capital | number:'1.2-2'}}</span>
+                              <input *ngIf="dataSession.admin && esBorrador"
+                                      OnlyNumber="positive:2"
+                                      class="text-right w-100" [(ngModel)]="element.capital"/>
+                          </td>
+                        </ng-container>
+
+                        <!-- selector -->
+                        <ng-container matColumnDef="select">
+                          <th mat-header-cell *matHeaderCellDef class="bg-white"></th>
+                          <td mat-cell *matCellDef="let row" class="text-center bg-light">
+                            <mat-checkbox (click)="$event.stopPropagation()"
+                                          (change)="$event ? vConfirmadosSelModel.toggle(row) : null"
+                                          [checked]="vConfirmadosSelModel.isSelected(row)"></mat-checkbox>
+                          </td>
+                        </ng-container>
+
+                        <!-- PIES -->
+                        <ng-container matColumnDef="TOTAL1_1">
+                          <td mat-footer-cell *matFooterCellDef colspan="2">{{'amns.emisor.vote-advance.totalplat' | translate}}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="TOTAL1_2">
+                          <td mat-footer-cell *matFooterCellDef>
+                            <span *ngIf="!dataSession.admin || !esBorrador">{{vConfirmadosTotalShares | number:'1.0-0'}}</span>
+                            <input *ngIf="dataSession.admin && esBorrador"
+                                  OnlyNumber="positive:0"
+                                  class="text-right w-100" [(ngModel)]="vConfirmadosTotalShares"/>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="TOTAL1_3">
+                          <td mat-footer-cell *matFooterCellDef>
+                            <span *ngIf="!dataSession.admin || !esBorrador">{{vConfirmadosTotalSharesPorc | number:'1.2-2'}}</span>
+                            <input *ngIf="dataSession.admin && esBorrador"
+                                  OnlyNumber="positive:2"
+                                  class="text-right w-100" [(ngModel)]="vConfirmadosTotalSharesPorc"/>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="TOTAL2_1">
+                          <td mat-footer-cell *matFooterCellDef colspan="2">{{'amns.emisor.vote-advance.totalcap' | translate}}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="TOTAL2_2">
+                          <td mat-footer-cell *matFooterCellDef>
+                            <span *ngIf="!dataSession.admin || !esBorrador">{{vConfirmadosTotalCap | number:'1.0-0'}}</span>
+                            <input *ngIf="dataSession.admin && esBorrador"
+                                  OnlyNumber="positive:0"
+                                  class="text-right w-100" [(ngModel)]="vConfirmadosTotalCap"/>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="TOTAL2_3">
+                          <td mat-footer-cell *matFooterCellDef>
+                            <span *ngIf="!dataSession.admin || !esBorrador">{{vConfirmadosTotalCapPorc | number:'1.2-2'}}</span>
+                            <input *ngIf="dataSession.admin && esBorrador"
+                                  OnlyNumber="positive:2"
+                                  class="text-right w-100" [(ngModel)]="vConfirmadosTotalCapPorc"/>
+                          </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="TOTAL3">
+                          <td mat-footer-cell *matFooterCellDef colspan="4" class="bg-white text-secondary text-center">
+                            {{'amns.emisor.vote-advance.subtexto' | translate }}
+                          </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="['top_titular','top_votos']"></tr>
+                        <tr mat-header-row *matHeaderRowDef="getColumnVotosConfirmados()"></tr>
+                        <tr mat-row *matRowDef="let row; columns: getColumnVotosConfirmados();"></tr>
+                        <tr mat-footer-row *matFooterRowDef="['TOTAL1_1','TOTAL1_2','TOTAL1_3']"></tr>
+                        <tr mat-footer-row *matFooterRowDef="['TOTAL2_1','TOTAL2_2','TOTAL2_3']"></tr>
+                        <tr mat-footer-row *matFooterRowDef="['TOTAL3']"></tr>
+                    </table>
+            </div>
+
+            <div *ngIf="dataSession.admin && esBorrador" class="col-12">
+                <div class="alert alert-secondary">
+                    <input class="text-left w-100" placeholder="Disclaimer" [(ngModel)]="disclaimerConfirmados"/>
+                </div>
+            </div>
+            <div *ngIf="disclaimerConfirmados && !esBorrador" class="col-12">
+                <div class="alert alert-secondary"> {{disclaimerConfirmados}}</div>
+            </div>
+          </mat-card>
+        </div>
+      </div>
+      <br><br><br>
+  </div>
+</section>

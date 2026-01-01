@@ -1,0 +1,30 @@
+@import '../customers.component';
+
+#customer {
+    .mat-card {
+        text-align: center;
+        border-color: #ff0000;
+        border-style: solid;
+        border-width: 2px;
+        cursor: pointer;
+
+        img {
+            height: 60;
+        }
+
+        .customerUpdates {
+            span {
+                font-size: small;
+            }
+        }
+        .mat-card-actions {
+            .mat-chip-list {
+                .mat-chip {
+                    cursor: pointer;
+                    background: #de413a;
+                    width: 35px;
+                }
+            }
+        }
+    }
+}

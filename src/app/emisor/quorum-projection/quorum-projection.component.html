@@ -1,0 +1,159 @@
+<section id="projection" >
+<div class="container" [@simpleFadeAnimation]="'in'">
+    <br>
+    <div class="row">
+      <app-breadcrum class="col-12"></app-breadcrum>
+      <app-subheader-emisor
+          class="col-12"
+          [typeInfo]="'quorum-projection'"
+          (changed)="loadData($event)"
+          (load)="loadDataInBorrador($event)"
+          (save)="savePub($event)">
+      </app-subheader-emisor>
+    </div>
+
+    <div class="row" *ngIf="dataSession.admin && esBorrador">
+        <div class="col-12 my-3">
+            <div class="col-12 border rounded  bg-light">
+              <div class="col-12 text-right my-3">
+                <button mat-raised-button
+                    class="btn banking-red-botton mr-sm-2"
+                    title="{{'anms.instructions.selectfile' | translate}}"
+                    (click)="fileInput.click()">
+                  <mat-icon>search</mat-icon> {{'anms.instructions.selectfile' | translate}}
+                </button>
+                <button mat-raised-button
+                  class="btn banking-red-botton mr-sm-2"
+                  [disabled]="fileSelected==null"
+                  title="{{'anms.emisor.quorum-proyection.uploadfile' | translate}}"
+                  (click)="uploadFile()">
+                  <mat-icon>open_in_browser</mat-icon> {{'anms.emisor.quorum-proyection.uploadfile' | translate}}
+                </button>
+              </div>
+              <div  class="col-12 my-3">
+                <input type="file" accept=".pdf" style="display: none" (change)="onFileChanged($event)" #fileInput>
+                <file-drop headertext=""
+                    title="{{'anms.instructions.dropfiles' | translate}}"
+                    (onFileDrop)="dropped($event)"
+                    (onFileOver)="fileOver($event)"
+                    (onFileLeave)="fileLeave($event)">
+                      <span *ngIf="fileSelected"><strong>{{ fileSelected ? fileSelected.name : null}}</strong></span>
+                      <span *ngIf="!fileSelected">{{'anms.instructions.dropfiles' | translate}}</span>
+                </file-drop>
+              </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" *ngIf="report">
+      <div class="col-12 my-3">
+        <div class="col-12 border rounded">
+          <div class="col-12 my-3">
+            <app-download-pdfexcel [report]="report"></app-download-pdfexcel>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" >
+      <div class="col-12 my-3 text-center">
+        <strong>{{'amns.emisor.quorum-proyection.quorum' | translate}}</strong>
+      </div>
+    </div>
+
+    <div class="row" *ngIf="dataSession.admin && esBorrador">
+        <div class="col-12 my-3">
+            <mat-card class="border mb-3 bg-light">
+              <div *ngIf="dataSession.admin && esBorrador"  class="col-12 text-right">
+                <button mat-icon-button class="btn btn-light" (click)="addRow()"><mat-icon>control_point</mat-icon></button>
+                <button mat-icon-button class="btn btn-light" (click)="dupRows()"><mat-icon>control_point_duplicate</mat-icon></button>
+                <button mat-icon-button class="btn btn-light" (click)="delRows()"><mat-icon>remove_circle_outline</mat-icon></button>
+              </div>
+              <div class="col-12 my-3">
+                <table mat-table [dataSource]="datosDS" class="w-100">
+                  <ng-container matColumnDef="titulo1">
+                      <th mat-header-cell *matHeaderCellDef colspan="2">
+                          <input *ngIf="dataSession.admin && esBorrador" maxlength="50" class="text-center w-100"
+                          placeholder="{{'amns.emisor.quorum-proyection.serie1' | translate }}"
+                          [(ngModel)]="proyeccion.titulo1" (change)="drawChart()"/>
+                      </th>
+                  </ng-container>
+                  <ng-container matColumnDef="titulo2">
+                      <th mat-header-cell *matHeaderCellDef colspan="2">
+                          <input *ngIf="dataSession.admin && esBorrador" maxlength="50" class="text-center w-100"
+                          placeholder="{{'amns.emisor.quorum-proyection.serie2' | translate }}"
+                          [(ngModel)]="proyeccion.titulo2" (change)="drawChart()"/>
+                      </th>
+                  </ng-container>
+
+                  <ng-container matColumnDef="nombre1">
+                    <th mat-header-cell *matHeaderCellDef>{{'amns.emisor.quorum-proyection.marca' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="text-right bg-light font-weight-bolder">
+                        <span *ngIf="!dataSession.admin || !esBorrador">{{element.nombre1}}</span>
+                        <input *ngIf="dataSession.admin && esBorrador" maxlength="50" class="text-right w-100"
+                          [(ngModel)]="element.nombre1" (change)="drawChart()"/>
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="valor1">
+                    <th mat-header-cell *matHeaderCellDef>{{'amns.emisor.quorum-proyection.valor' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="text-left bg-light font-weight-bolder">
+                        <span *ngIf="!dataSession.admin || !esBorrador">{{element.valor1 | number:'1.2-2'}}</span>
+                        <input *ngIf="dataSession.admin && esBorrador" maxlength="5" class="text-right w-100"
+                                [(ngModel)]="element.valor1" (change)="drawChart()"/>
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="nombre2">
+                    <th mat-header-cell *matHeaderCellDef>{{'amns.emisor.quorum-proyection.marca' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="text-right bg-light font-weight-bolder">
+                        <span *ngIf="!dataSession.admin || !esBorrador">{{element.nombre2}}</span>
+                        <input *ngIf="dataSession.admin && esBorrador" maxlength="50" class="text-right w-100"
+                                [(ngModel)]="element.nombre2" (change)="drawChart()"/>
+                    </td>
+                  </ng-container>
+                  <ng-container matColumnDef="valor2">
+                    <th mat-header-cell *matHeaderCellDef>{{'amns.emisor.quorum-proyection.valor' | translate }}</th>
+                    <td mat-cell *matCellDef="let element" class="text-left bg-light font-weight-bolder">
+                        <span *ngIf="!dataSession.admin || !esBorrador">{{element.valor2 | number:'1.2-2'}}</span>
+                        <input *ngIf="dataSession.admin && esBorrador" maxlength="5" class="text-right w-100"
+                                OnlyNumber="positive:2"
+                                [(ngModel)]="element.valor2" (change)="drawChart()"/>
+                    </td>
+                  </ng-container>
+
+                  <!-- selector -->
+                  <ng-container matColumnDef="select">
+                      <th mat-header-cell *matHeaderCellDef class="bg-white"></th>
+                      <td mat-cell *matCellDef="let row" class="text-center bg-light">
+                        <mat-checkbox (click)="$event.stopPropagation()"
+                                      (change)="$event ? datosSelModel.toggle(row) : null"
+                                      [checked]="datosSelModel.isSelected(row)"></mat-checkbox>
+                      </td>
+                    </ng-container>
+
+                  <tr mat-header-row *matHeaderRowDef="['titulo1','titulo2']"></tr>
+                  <tr mat-header-row *matHeaderRowDef="columnsDatos"></tr>
+                  <tr mat-row *matRowDef="let row; columns: columnsDatos;"></tr>
+                </table>
+              </div>
+          </mat-card>
+        </div>
+    </div>
+    <div class="row" >
+      <div class="col-12">
+          <div class="col-12 border rounded">
+            <div id="chartcontainer" class="m-3"></div>
+
+            <div *ngIf="dataSession.admin && esBorrador && proyeccion" class="col-12">
+                <div class="alert alert-secondary">
+                    <input class="text-left w-100" placeholder="Disclaimer" [(ngModel)]="proyeccion.disclaimer"/>
+                </div>
+            </div>
+            <div *ngIf="proyeccion && proyeccion.disclaimer && !esBorrador" class="col-12">
+                <div class="alert alert-secondary"> {{proyeccion.disclaimer}}</div>
+            </div>
+          </div>
+      </div>
+    </div>
+    <br><br><br>
+</div>
+</section>

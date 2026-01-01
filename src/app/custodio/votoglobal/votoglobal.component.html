@@ -1,0 +1,179 @@
+<section id="votos" *ngIf="meeting">
+  <div  class="container" [@simpleFadeAnimation]="'in'">
+      <br>
+      <app-breadcrum></app-breadcrum>
+      <div class="row">
+        <div class="col-12 mx-auto text-right">
+            <button mat-raised-button
+              *ngIf="meeting.perms.indexOf('SAVE')>=0 && !meeting.confirmed && !meeting.over"
+              class="btn banking-red-botton mr-2"
+              title="{{'anms.button.save' | translate}}"
+              [disabled] = "!isDataValid()"
+              (click)="save()">
+              <mat-icon>save</mat-icon> {{'anms.button.save' | translate}}
+            </button>
+            <button mat-raised-button
+              class="btn banking-red-botton"
+              title="{{'anms.button.return' | translate}}"
+              (click)="back()">
+              <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+            </button>
+        </div>
+      </div>
+
+      <div *ngIf="!tarjeta" class="col-12 alert alert-dark rounded py-3 my-3 justify-content-md-center">
+          <div class="row justify-content-md-center">
+        <div class="col-12 pb-3">
+          La excepción de voto global será aplicada a todas las cuentas existentes.
+          Esto sobreescribirá las votaciones que ya tuviera asociadas a cada una de las cuentas.
+          Si desea consignar una excepción de voto particular sobre una de las cuentas en concreto, debe hacerlo pulsando,
+          desde la pantalla anterior, el botón de editar sobre la cuenta en cuestión.
+        </div>
+        <div class="col-3">
+          <mat-form-field>
+            <input matInput class="text-center" disabled placeholder="{{'anms.meetings.accounts' | translate}}" maxlength="16" [ngModel]="totalCards">
+          </mat-form-field>
+        </div>
+        <div class="col-3">
+          <mat-form-field>
+            <input matInput class="text-center" disabled placeholder="{{'anms.meetings.shares' | translate}}" maxlength="16"  [ngModel]="totalShares | number:'0.0-0':session.languageSelected">
+          </mat-form-field>
+        </div>
+      </div>
+      </div>
+
+      <div *ngIf="tarjeta" class="row">
+        <div class="col-12">
+          <br>
+          <mat-card class="border">
+            <mat-card-content>
+              <form [formGroup]="votosForm">
+
+                <div class="row">
+                  <mat-form-field class="col-1">
+                    <input matInput required class="text-center" placeholder="{{'anms.votos.entity' | translate}}" maxlength="4" formControlName="entity" name="entity">
+                  </mat-form-field>
+
+                  <mat-form-field class="col-3">
+                      <input matInput required placeholder="{{'anms.votos.reference' | translate}}" maxlength="16" formControlName="refere" name="refere">
+                      <mat-error *ngIf="votosForm.get('refere').errors">{{getErrorMessage(votosForm,'refere') | translate}}</mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field class="col-1 ">
+                      <input matInput required class="text-right" placeholder="{{'anms.votos.num' | translate}}" maxlength="4" formControlName="num" name="num">
+                      <mat-error *ngIf="votosForm.get('num').errors">{{getErrorMessage(votosForm,'num') | translate}}</mat-error>
+                  </mat-form-field>
+
+                  <mat-form-field class="col-5">
+                      <input matInput required placeholder="{{'anms.votos.shareHolderCard' | translate}}" maxlength="500" formControlName="shareholdername" name="shareholdername">
+                  </mat-form-field>
+
+                  <mat-form-field class="col-2">
+                      <input matInput required class="text-right" placeholder="{{'anms.votos.shares' | translate}}" maxlength="10" formControlName="shares" name="shares">
+                      <mat-error *ngIf="votosForm.get('shares').errors">{{getErrorMessage(votosForm,'shares') | translate}}</mat-error>
+                  </mat-form-field>
+                </div>
+
+                <div class="row">
+                  <mat-form-field class="col-5">
+                    <mat-select required placeholder="{{'anms.votos.figuraParticipacion' | translate}}" formControlName="figuraParticipacion" name="figuraParticipacion">
+                        <mat-option value="DEL">{{'anms.votos.votetype.DEL' | translate}}</mat-option>
+                        <mat-option value="REP">{{'anms.votos.votetype.REP' | translate}}</mat-option>
+                        <mat-option value="DTI">{{'anms.votos.votetype.DTI' | translate}}</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+              </form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+    <div *ngIf="figuraParticipacionSelected === 'REP'" class="row">
+        <div  class="col-12 mt-3">
+            <h4> {{ 'anms.votos.repdata' | translate}}</h4>
+        </div>
+        <div class="col-12 mt-3 mb-4" [formGroup]="representanteForm" >
+            <mat-card class="border">
+              <mat-form-field class="col-3">
+                  <input matInput [required] = "this.figuraParticipacionSelected === 'REP'" placeholder="{{'anms.votos.nifrepresentante' | translate}}" formControlName="nifrepresentante" maxlength="40" name="nifrepresentante">
+                  <mat-error *ngIf="representanteForm.get('nifrepresentante').errors">{{getErrorMessage(representanteForm,'nifrepresentante') | translate}}</mat-error>
+              </mat-form-field>
+
+            <mat-form-field class="col-9">
+                <input matInput [required] = "this.figuraParticipacionSelected === 'REP'" placeholder="{{'anms.votos.nbrepresentante' | translate}}" formControlName="nbrepresentante" maxlength="500" name="nbrepresentante">
+                <mat-error *ngIf="representanteForm.get('nbrepresentante').errors">{{getErrorMessage(representanteForm,'nbrepresentante') | translate}}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field class="offset-3 col-9">
+                <input matInput placeholder="{{'anms.votos.nbclientetarjeta' | translate}}" formControlName="nametarjeta" maxlength="500" name="nametarjeta">
+                <mat-error *ngIf="representanteForm.get('nametarjeta').errors">{{getErrorMessage(representanteForm,'nametarjeta') | translate}}</mat-error>
+              </mat-form-field>
+              </mat-card>
+        </div>
+    </div>
+
+    <div *ngIf="figuraParticipacionSelected !== 'REP'" class="col-12">
+      <div class="row">
+          <div class="col-12 mt-3" >
+            <h4> {{ 'anms.votos.schedule' | translate}}</h4>
+          </div>
+          <div *ngIf="meeting.perms.indexOf('SAVE')>=0  && !meeting.confirmed && !meeting.over" class="col-12 mt-3">
+              <button mat-raised-button
+                  class="btn banking-red-botton mr-2"
+                  title="{{'anms.votos.alltofor' | translate}}"
+                  (click)="allTofor()">
+                  <mat-icon>playlist_add_check</mat-icon>
+                  {{'anms.votos.alltofor' | translate}}
+              </button>
+              <button mat-raised-button
+                  class="btn banking-red-botton mr-2"
+                  title="{{'anms.votos.alltoagainst' | translate}}"
+                  (click)="allToAgainst()">
+                  <mat-icon>playlist_add_check</mat-icon>
+                  {{'anms.votos.alltoagainst' | translate}}
+              </button>
+              <button mat-raised-button
+                class="btn banking-red-botton mr-2"
+                title="{{'anms.votos.alltoabstain' | translate}}"
+                (click)="allToAbstain()">
+                <mat-icon>playlist_add_check</mat-icon>
+                {{'anms.votos.alltoabstain' | translate}}
+              </button>
+              <button mat-raised-button
+                class="btn banking-red-botton mr-2"
+                title="{{'anms.votos.alltowhite' | translate}}"
+                (click)="allToWhite()">
+                <mat-icon>playlist_add_check</mat-icon>
+                {{'anms.votos.alltowhite' | translate}}
+              </button>
+            </div>
+
+            <div class="col-12 mt-3 mb-4">
+            <mat-card class="border">
+              <mat-card-content>
+                <mat-list-item class="mb-1 mt-1" *ngFor="let item of votos">
+                  <div class="row">
+                    <p class="col-6 text-justify mt-2">
+                      {{item.item}}.
+                      {{item.desc}}
+                    </p>
+                    <div class="col-6">
+                      <mat-radio-group
+                         [(ngModel)]="item.voto"
+                         [disabled] = "meeting.perms.indexOf('SAVE') < 0 || meeting.confirmed || meeting.over">
+                          <mat-radio-button class="col-3 mb-0" value="F">{{ 'anms.votos.for' | translate}}</mat-radio-button>
+                          <mat-radio-button class="col-3 mb-0" value="C">{{ 'anms.votos.against' | translate}}</mat-radio-button>
+                          <mat-radio-button class="col-3 mb-0" value="A">{{ 'anms.votos.abstain' | translate}}</mat-radio-button>
+                          <mat-radio-button class="col-3 mb-0" value="B">{{ 'anms.votos.white' | translate}}</mat-radio-button>
+                      </mat-radio-group>
+                    </div>
+                    <mat-divider [inset]="true" *ngIf="!last" class="mb-2"></mat-divider>
+                  </div>
+              </mat-list-item>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+</div>
+  </div>
+</section>

@@ -1,0 +1,38 @@
+<section id="mailing">
+    <div class="container">
+        <mat-card class="mt-2">
+            <mat-card-title>
+                <h3>{{'Destinatarios de Email' | translate}}</h3>
+            </mat-card-title>
+            <mat-card-subtitle>
+                <div class="d-inline-block" ngbDropdown #myDrop="ngbDropdown">
+                    <button class="btn btn-outline-primary mr-2" id="dropdownManual" ngbDropdownAnchor (focus)="myDrop.open()">Seleccione la junta</button>
+                    <div ngbDropdownMenu aria-labelledby="dropdownManual">
+                        <button ngbDropdownItem>Valor 1</button>
+                        <button ngbDropdownItem>Valor 2</button>
+                        <button ngbDropdownItem>Valor 3</button>
+                    </div>
+                </div><br>
+                <mat-radio-group class="radio-group-mailing" formControlName="apartado" name="apartado" (change)="selectApartado($event)">
+                    <mat-radio-button class="radio-button-mailing ml-2" [value]="'PARA'">{{'Para' | translate }}</mat-radio-button>
+                    <mat-radio-button class="radio-button-mailing ml-4" [value]="'CC'">{{'Copia' | translate }}</mat-radio-button>
+                    <mat-radio-button class="radio-button-mailing ml-4" [value]="'BCC'">{{'Copia oculta' | translate }}</mat-radio-button>
+                </mat-radio-group>
+                <mat-form-field class="ml-4" *ngIf="userSelectedInfo != null">
+                                <mat-select *ngIf="userSelectedInfo != null && userSelectedInfo.rol=='CUS'" placeholder="{{'Identificador de acción' | translate}}" formControlName="accion" name="accion">
+                                    <mat-option [value]="''">{{'' | translate}}</mat-option>
+                                    <mat-option [value]="'SEND'">{{'SEND' | translate}}</mat-option>
+                                    <mat-option [value]="'UPLOAD'">{{'UPLOAD' | translate}}</mat-option>
+                                    <!--<mat-option [value]="'JUNTA'">{{'Junta' | translate}}</mat-option>-->
+                                </mat-select>
+                                <mat-select *ngIf="userSelectedInfo != null && userSelectedInfo?.rol=='EMI'" placeholder="{{'Identificador de acción' | translate}}" formControlName="accion" name="accion">
+                                    <mat-option [value]="'JUNTA'">{{'JUNTA' | translate}}</mat-option>
+                                </mat-select>
+                            </mat-form-field>
+                            <mat-form-field class="ml-2 col-4">
+                                <input matInput required placeholder="{{'email' | translate}}" formControlName="email" name="email">
+                            </mat-form-field>
+            </mat-card-subtitle>
+        </mat-card>
+    </div>
+</section>

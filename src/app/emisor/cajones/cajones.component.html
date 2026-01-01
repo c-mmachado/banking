@@ -1,0 +1,23 @@
+<section id="options" *ngIf="meeting">
+  <div class="container" [@simpleFadeAnimation]="'in'">
+
+    <div class="row">
+        <div class="col-12 mx-auto text-right">
+          <button mat-raised-button
+          class="btn banking-red-botton"
+          title="{{'anms.button.return' | translate}}"
+          (click)="back()">
+          <mat-icon>reply</mat-icon> {{'anms.button.return' | translate}}
+        </button>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+      <ng-container *ngFor="let option of options">
+          <div *ngIf="meeting.perms.indexOf(option.id)>=0" class="col-4">
+            <app-cajone [option]="option"></app-cajone>
+          </div>
+      </ng-container>
+    </div>
+  </div>
+</section>
